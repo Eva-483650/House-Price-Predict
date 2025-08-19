@@ -4,6 +4,10 @@ import time
 import logging
 import openpyxl
 import os
+import random
+CONFIG = {
+    'delay_range': (0.1, 0.5)  # 延迟范围，单位为秒
+}
 
 # 配置日志
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -52,7 +56,7 @@ def extract_house_info(li):
         return None
 def scrape_page(page):
     """爬取单个页面的数据"""
-    url = f'https://sh.lianjia.com/ershoufang/pg{page}/'
+    url = f'https://hf.lianjia.com/ershoufang/pg{page}/'
     headers = {
         'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36 Edg/127.0.0.0'
     }
@@ -114,7 +118,7 @@ def main():
     create_excel_if_not_exists(excel_file)
     existing_hrefs = load_existing_hrefs_from_excel(excel_file)
 
-    for page in range(1, 37):
+    for page in range(1, 100):
         logging.info(f"正在爬取第 {page} 页数据...")
         page_data_written = False
         for house_info in scrape_page(page):
@@ -124,6 +128,10 @@ def main():
                     logging.info(f"成功写入数据: {house_info['标题']}")
                     existing_hrefs.add(house_info['详情页'])
                     page_data_written = True
+                    # 随机延迟防止被封
+        delay = random.uniform(*CONFIG['delay_range'])
+        print(f"等待 {delay:.1f} 秒后继续...")
+        time.sleep(delay)
 
         if not page_data_written:
             logging.warning(f"第 {page} 页没有数据被写入")
