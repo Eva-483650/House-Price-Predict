@@ -4,7 +4,7 @@ import time
 import pandas as pd
 from selenium.webdriver.chrome.service import Service
 
-driver = webdriver.Chrome()
+driver = webdriver.Edge()
 
 service = Service()
 
