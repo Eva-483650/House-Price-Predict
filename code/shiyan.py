@@ -2,7 +2,8 @@ import requests
 import parsel
 import time
 import logging
-import sqlite3
+import openpyxl
+import os
 
 # 配置日志
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -69,70 +70,60 @@ def scrape_page(page):
         logging.error(f"请求失败: {e}")
 def create_table_if_not_exists():
     """创建数据库表"""
-    conn = sqlite3.connect('house_data.db')
-    cursor = conn.cursor()
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS houses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT,
-            area TEXT,
-            unit_type TEXT,
-            acreage TEXT,
-            path TEXT,
-            furnish TEXT,
-            floor TEXT,
-            time TEXT,
-            house_type TEXT,
-            tag TEXT,
-            total_price TEXT,
-            unit_price TEXT,
-            follow_man TEXT,
-            updated TEXT,
-            href TEXT UNIQUE
-        )
-    ''')
-    conn.commit()
-    conn.close()
-def insert_data(house_info):
-    """插入数据到数据库"""
-    conn = sqlite3.connect('house_data.db')
-    cursor = conn.cursor()
-    cursor.execute('''
-        INSERT OR IGNORE INTO houses (title, area, unit_type, acreage, path, furnish, floor, time, 
-                                      house_type, tag, total_price, unit_price, follow_man, updated, href)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ''', (
+def create_excel_if_not_exists(filename):
+    """创建Excel文件和表头"""
+    if not os.path.exists(filename):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = "houses"
+        headers = [
+            '标题', '地区', '户型', '面积', '朝向', '装修', '楼层', '建立时间',
+            '房子类型', '标签', '总价', '单价', '关注人数', '发布时间', '详情页'
+        ]
+        ws.append(headers)
+        wb.save(filename)
+def insert_data_to_excel(house_info, filename, existing_hrefs):
+    """插入数据到Excel文件"""
+    wb = openpyxl.load_workbook(filename)
+    ws = wb.active
+    # 避免重复写入
+    if house_info['详情页'] in existing_hrefs:
+        return False
+    row = [
         house_info['标题'], house_info['地区'], house_info['户型'], house_info['面积'], house_info['朝向'],
         house_info['装修'], house_info['楼层'], house_info['建立时间'], house_info['房子类型'],
         house_info['标签'], house_info['总价'], house_info['单价'], house_info['关注人数'],
         house_info['发布时间'], house_info['详情页']
-    ))
-    conn.commit()
-    conn.close()
-def load_existing_data():
-    """从数据库加载已存在的数据"""
-    existing_data = set()
-    conn = sqlite3.connect('house_data.db')
-    cursor = conn.cursor()
-    cursor.execute('SELECT href FROM houses')
-    rows = cursor.fetchall()
-    for row in rows:
-        existing_data.add(row[0])
-    conn.close()
-    return existing_data
+    ]
+    ws.append(row)
+    wb.save(filename)
+    return True
+def load_existing_hrefs_from_excel(filename):
+    """从Excel加载已存在的详情页链接"""
+    if not os.path.exists(filename):
+        return set()
+    wb = openpyxl.load_workbook(filename)
+    ws = wb.active
+    hrefs = set()
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        if row and len(row) >= 15:
+            hrefs.add(row[14])
+    return hrefs
 def main():
-    create_table_if_not_exists()
-    existing_data = load_existing_data()
+    excel_file = os.path.join('..', 'data', 'result.xlsx') if not os.path.exists('data/result.xlsx') else 'data/result.xlsx'
+    create_excel_if_not_exists(excel_file)
+    existing_hrefs = load_existing_hrefs_from_excel(excel_file)
 
     for page in range(1, 37):
         logging.info(f"正在爬取第 {page} 页数据...")
         page_data_written = False
         for house_info in scrape_page(page):
-            if house_info and house_info['详情页'] not in existing_data:
-                insert_data(house_info)
-                logging.info(f"成功写入数据: {house_info['标题']}")
-                existing_data.add(house_info['详情页'])
-                page_data_written = True
+            if house_info:
+                success = insert_data_to_excel(house_info, excel_file, existing_hrefs)
+                if success:
+                    logging.info(f"成功写入数据: {house_info['标题']}")
+                    existing_hrefs.add(house_info['详情页'])
+                    page_data_written = True
 
         if not page_data_written:
             logging.warning(f"第 {page} 页没有数据被写入")
