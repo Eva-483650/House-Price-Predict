@@ -26,6 +26,7 @@ for i in range(1, 3):
             "朝向": "",
             "装修": "",
             "楼层": "",
+            "建立时间": "",
             "房子类型": "",
             "总价": "",
             "单价": "",
@@ -86,7 +87,7 @@ for i in range(1, 3):
             property_type = driver.find_element(By.CSS_SELECTOR,'div.area > div.subInfo.noHidden').text.strip()
             match = re.match(r'(\d{4})年建/(.+)', property_type)
             if match:
-                data_dict['年份'] = match.group(1)
+                data_dict['建立时间'] = match.group(1)
                 data_dict['房子类型'] = match.group(2)
             else:
                 data_dict['房子类型'] = property_type
