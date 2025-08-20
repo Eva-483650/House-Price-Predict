@@ -2,7 +2,7 @@ import pandas as pd
 
 # 读取Excel文件
 file_path = 'result.xlsx'  # 替换为实际文件路径
-df = pd.read_excel(file_path, sheet_name='houses')
+df = pd.read_excel(file_path)
 
 print(f"原始数据行数: {len(df)}")
 

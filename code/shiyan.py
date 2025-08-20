@@ -64,8 +64,8 @@ def scrape_page(page):
     try:
         # 设置代理IP，格式如下
         proxies = {
-            'http': 'http://d3176594012:123456@',
-            'https': 'http://d3176594012:123456@'
+            'http': 'http://d3176594012:123456@221.234.28.180:22481',
+            'https': 'http://d3176594012:123456@221.234.28.180:22481'
         }
         response = requests.get(url=url, headers=headers, proxies=proxies)
         response.raise_for_status()
