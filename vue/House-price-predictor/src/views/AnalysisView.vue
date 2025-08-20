@@ -85,12 +85,14 @@ const filters = ref({
 
 const rules = {
   rooms: [
-    { type: "number", message: "请输入阿拉伯数字", trigger: "blur" }
+    { required: true, message: '请输入几室', trigger: 'blur' },
+    { pattern: /^[1-9]\d*$/, message: '必须为正整数', trigger: 'blur' }
   ],
   halls: [
-    { type: "number", message: "请输入阿拉伯数字", trigger: "blur" }
+    { required: true, message: '请输入几厅', trigger: 'blur' },
+    { pattern: /^[1-9]\d*$/, message: '必须为正整数', trigger: 'blur' }
   ]
-};
+}
 
 const analysisData = ref(null);
 const loading = ref(false);
