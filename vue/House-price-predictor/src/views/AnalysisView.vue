@@ -1,62 +1,69 @@
-
-
 <template>
-  <div class="analysis-container text-white p-2 overflow-hidden">
+  <div class="analysis-container text-white p-4">
     <!-- 筛选面板 -->
-    <div class="bg-[rgba(30,41,59,0.6)] p-4 rounded-xl mb-4">
-      <h2 class="text-lg font-semibold mb-4">筛选条件</h2>
-      <br>
-      <div class="filter-item">
-        <span class="mb-1">区域：</span>
-        <el-select 
-          v-model="filters.region" 
-          placeholder="请选择区域" 
-          clearable
-          class="w-full"
-          popper-class="dark-dropdown"
-        >
-          <el-option 
-            v-for="item in regionOptions"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value" />
-        </el-select>
-      </div>
-
-      <!-- 数据结果 -->
-      <div class="filter-item">
-        <span class="mb-1">面积区间：</span>
-        <el-slider v-model="filters.areaRange" range :min="20" :max="500" :step="10" />
-        <div>{{ filters.areaRange[0] }}㎡ - {{ filters.areaRange[1] }}㎡</div>
-      </div>
-
-      <div class="filter-item">
-        <span class="mb-1">价格区间：</span>
-        <el-slider v-model="filters.priceRange" range :min="10" :max="1000" :step="10" />
-        <div>{{ filters.priceRange[0] }}万 - {{ filters.priceRange[1] }}万</div>
-      </div>
-
-      <div class="filter-item">
-        <span class="mb-1">户型：</span>
-        <el-checkbox-group v-model="filters.houseTypes">
-          <el-checkbox 
-            v-for="item in houseTypeOptions" 
-            :key="item.value" 
-            :label="item.value"
-            class="text-white"
+    <div class="filter-panel bg-[rgba(30,41,59,0.6)] p-4 rounded-xl">
+      <el-form :model="filters" :rules="rules" ref="formRef" label-width="80px" class="w-full">
+        <h2>筛选条件</h2>
+        <br>
+        <!-- 区域 -->
+        <div class="filter-item w-full">
+          <span class="mb-1">区域：</span>
+          <el-select 
+            v-model="filters.region" 
+            placeholder="请选择区域" 
+            clearable
+            class="w-full"
+            popper-class="dark-dropdown"
           >
-            {{ item.label }}
-          </el-checkbox>
-        </el-checkbox-group>
-      </div>
+            <el-option 
+              v-for="item in regionOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value" />
+          </el-select>
+        </div>
+
+        <!-- 面积区间 -->
+        <div class="filter-item w-full">
+          <span class="mb-1">面积区间：</span>
+          <el-slider v-model="filters.areaRange" range :min="20" :max="500" :step="10" />
+          <div>{{ filters.areaRange[0] }}㎡ - {{ filters.areaRange[1] }}㎡</div>
+        </div>
+
+        <!-- 价格区间 -->
+        <div class="filter-item w-full">
+          <span class="mb-1">价格区间：</span>
+          <el-slider v-model="filters.priceRange" range :min="10" :max="1000" :step="10" />
+          <div>{{ filters.priceRange[0] }}万 - {{ filters.priceRange[1] }}万</div>
+        </div>
+
+        <!-- 户型输入：左右布局 -->
+        <div class="filter-item-house w-full flex gap-2 items-center">
+          <span>户型：</span>
+          <el-input
+            v-model.number="filters.rooms"
+            placeholder="几室"
+            style="width: 40%;"
+          ></el-input>
+          <el-input
+            v-model.number="filters.halls"
+            placeholder="几厅"
+            style="width: 40%;"
+          ></el-input>
+        </div>
+
+        <el-button type="primary" @click="submitForm" class="mt-2 w-full">查询</el-button>
+      </el-form>
     </div>
 
-    <!-- 数据展示区域 -->
-    <div class="bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex-1">
+    <!-- 数据展示 -->
+    <div class="data-panel bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex-1 ml-6">
       <h2 class="text-lg font-semibold mb-4">数据结果</h2>
-      <el-skeleton v-if="loading" rows="5" animated />
-      <div v-else>
-        <pre>{{ analysisData }}</pre>
+        <br>
+      <el-skeleton v-if="loading" rows="5" animated class="w-full" />
+      <div v-else class="w-full">
+        <pre v-if="analysisData">{{ analysisData }}</pre>
+        <div v-else class="text-gray-400">暂无数据</div>
       </div>
     </div>
   </div>
@@ -64,20 +71,32 @@
 
 <script setup>
 import { ref, watch } from "vue";
+import axios from "axios";
 
-// 筛选条件
+const formRef = ref(null);
+
 const filters = ref({
-  region: "", // 区域
-  areaRange: [50, 200], // 面积区间
-  priceRange: [50, 500], // 价格区间 (单位: 万)
-  houseTypes: [] // 户型
+  region: "",
+  areaRange: [50, 200],
+  priceRange: [50, 500],
+  rooms: null,  
+  halls: null   
 });
 
-// 数据展示
+const rules = {
+  rooms: [
+    { required: true, message: '请输入几室', trigger: 'blur' },
+    { pattern: /^[1-9]\d*$/, message: '必须为正整数', trigger: 'blur' }
+  ],
+  halls: [
+    { required: true, message: '请输入几厅', trigger: 'blur' },
+    { pattern: /^[1-9]\d*$/, message: '必须为正整数', trigger: 'blur' }
+  ]
+}
+
 const analysisData = ref(null);
 const loading = ref(false);
 
-// 模拟区域和户型数据
 const regionOptions = [
   { label: "全部", value: "" },
   { label: "天河区", value: "天河区" },
@@ -85,49 +104,70 @@ const regionOptions = [
   { label: "越秀区", value: "越秀区" }
 ];
 
-const houseTypeOptions = [
-  { label: "一居室", value: "1室" },
-  { label: "二居室", value: "2室" },
-  { label: "三居室", value: "3室" },
-  { label: "四居室", value: "4室" }
-];
-
-// 获取数据的方法 需要重写2
 const fetchAnalysisData = async () => {
-  try {
-    loading.value = true;
-    const { data } = await axios.get("/api/analysis_data", {
-      params: filters.value
-    });
-    analysisData.value = data;
-  } catch (err) {
-    ElMessage.error("获取数据失败");
-  } finally {
-    loading.value = false;
-  }
+  // try {
+  //   loading.value = true;
+  //   const { data } = await axios.get("/api/analysis_data", {
+  //     params: filters.value
+  //   });
+  //   analysisData.value = data && Object.keys(data).length ? data : null;
+  // } catch (err) {
+  //   ElMessage.error("获取数据失败");
+  //   analysisData.value = null;
+  // } finally {
+  //   loading.value = false;
+  // }
 };
 
-// 监听筛选器变化，自动请求数据
-watch(filters, fetchAnalysisData, { deep: true });
+const submitForm = () => {
+  formRef.value.validate((valid) => {
+    if (valid) {
+      fetchAnalysisData();
+    }
+  });
+};
 
-// 初始化时获取一次
+// 监听其他筛选器变化自动请求数据
+watch(
+  [() => filters.value.region, () => filters.value.areaRange, () => filters.value.priceRange, () => filters.value.rooms, () => filters.value.halls],
+  fetchAnalysisData,
+  { deep: true }
+);
+
+// 初始化获取一次
 fetchAnalysisData();
 </script>
 
 <style scoped>
-.analysis-container {
-  display: flex;
-  flex-direction:row;
-  height: 100%;
+.analysis-container { 
+  display: flex; 
+  flex-direction: row; 
+  height: 100%; 
+}
+
+.filter-panel {
+  flex: 1;
+  max-width: 400px;
+}
+
+.data-panel {
+  flex: 2;
 }
 
 .filter-item {
   margin-bottom: 16px;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
-/* 让下拉框菜单也适配暗色 */
+.filter-item-house {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
 :deep(.dark-dropdown) {
   background-color: rgba(30,41,59,0.9);
   color: #fff;

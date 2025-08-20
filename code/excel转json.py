@@ -4,7 +4,7 @@ import os
 import json
 
 # 步骤 2: 读取Excel文件
-file_path = os.path.join(os.path.dirname(__file__), 'result_cleaned.xlsx')
+file_path = os.path.join(os.path.dirname(__file__), 'coordinates_result_cleaned.xlsx')
 df = pd.read_excel(file_path)
 df = pd.read_excel(file_path)
 
