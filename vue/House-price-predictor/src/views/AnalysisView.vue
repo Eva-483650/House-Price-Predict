@@ -1,13 +1,20 @@
 
+
 <template>
-  <div class="analysis-container">
+  <div class="analysis-container text-white p-2 overflow-hidden">
     <!-- 筛选面板 -->
-    <el-card class="filter-panel">
-      <template #header>筛选条件</template>
-      
+    <div class="bg-[rgba(30,41,59,0.6)] p-4 rounded-xl mb-4">
+      <h2 class="text-lg font-semibold mb-4">筛选条件</h2>
+      <br>
       <div class="filter-item">
-        <span>区域：</span>
-        <el-select v-model="filters.region" placeholder="请选择区域" clearable>
+        <span class="mb-1">区域：</span>
+        <el-select 
+          v-model="filters.region" 
+          placeholder="请选择区域" 
+          clearable
+          class="w-full"
+          popper-class="dark-dropdown"
+        >
           <el-option 
             v-for="item in regionOptions"
             :key="item.value"
@@ -16,46 +23,47 @@
         </el-select>
       </div>
 
+      <!-- 数据结果 -->
       <div class="filter-item">
-        <span>面积区间：</span>
+        <span class="mb-1">面积区间：</span>
         <el-slider v-model="filters.areaRange" range :min="20" :max="500" :step="10" />
-        <span>{{ filters.areaRange[0] }}㎡ - {{ filters.areaRange[1] }}㎡</span>
+        <div>{{ filters.areaRange[0] }}㎡ - {{ filters.areaRange[1] }}㎡</div>
       </div>
 
       <div class="filter-item">
-        <span>价格区间：</span>
+        <span class="mb-1">价格区间：</span>
         <el-slider v-model="filters.priceRange" range :min="10" :max="1000" :step="10" />
-        <span>{{ filters.priceRange[0] }}万 - {{ filters.priceRange[1] }}万</span>
+        <div>{{ filters.priceRange[0] }}万 - {{ filters.priceRange[1] }}万</div>
       </div>
 
       <div class="filter-item">
-        <span>户型：</span>
+        <span class="mb-1">户型：</span>
         <el-checkbox-group v-model="filters.houseTypes">
-          <el-checkbox v-for="item in houseTypeOptions" :key="item.value" :label="item.value">
+          <el-checkbox 
+            v-for="item in houseTypeOptions" 
+            :key="item.value" 
+            :label="item.value"
+            class="text-white"
+          >
             {{ item.label }}
           </el-checkbox>
         </el-checkbox-group>
       </div>
-    </el-card>
+    </div>
 
     <!-- 数据展示区域 -->
-    <el-card class="result-panel">
-      <template #header>数据结果</template>
+    <div class="bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex-1">
+      <h2 class="text-lg font-semibold mb-4">数据结果</h2>
       <el-skeleton v-if="loading" rows="5" animated />
       <div v-else>
         <pre>{{ analysisData }}</pre>
       </div>
-    </el-card>
+    </div>
   </div>
 </template>
 
-
-
 <script setup>
-import PageContainer from '@/views/components/PageContainer.vue'
 import { ref, watch } from "vue";
-import { ElMessage } from "element-plus";
-import axios from "axios";
 
 // 筛选条件
 const filters = ref({
@@ -84,7 +92,7 @@ const houseTypeOptions = [
   { label: "四居室", value: "4室" }
 ];
 
-// 获取数据的方法
+// 获取数据的方法 需要重写2
 const fetchAnalysisData = async () => {
   try {
     loading.value = true;
@@ -108,19 +116,20 @@ fetchAnalysisData();
 
 <style scoped>
 .analysis-container {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 16px;
-}
-
-.filter-panel {
-  height: fit-content;
+  display: flex;
+  flex-direction:row;
+  height: 100%;
 }
 
 .filter-item {
   margin-bottom: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+}
+
+/* 让下拉框菜单也适配暗色 */
+:deep(.dark-dropdown) {
+  background-color: rgba(30,41,59,0.9);
+  color: #fff;
 }
 </style>
