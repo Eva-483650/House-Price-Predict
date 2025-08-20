@@ -158,7 +158,7 @@ const renderChart = () => {
 			title: [
 				// 主标题，对应地图
 				{
-					text: '年度数据统计',
+					text: '二手房房价数据统计',
 					left: '0%',
 					top: '0',
 					textStyle: {
@@ -169,7 +169,7 @@ const renderChart = () => {
 				// 副标题，对应柱形图
 				{
 					id: 'statistic',
-					text: item + '年数据统计情况',
+					text: item + '房价数据统计情况',
 					right: '0%',
 					top: '4%',
 					textStyle: {

@@ -1,5 +1,11 @@
 <template>
-	<div class="flex flex-1 text-white p-2 overflow-hidden" v-if="data">
+	<div 
+  class="flex flex-1 text-white p-2 overflow-hidden" 
+   v-loading="loading"
+  element-loading-text="加载中..."
+  element-loading-background="rgba(0, 0, 0, 0.6)"
+  v-if="data"
+  >
   <div class="flex-1 h-full mr-2 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
     <HorizontalBar class="flex-1 pb-4" :data="data.regionData" />
     <RadarBar class="flex-1 pb-4" :data="data.riskData" />
@@ -34,10 +40,16 @@ import { ref } from 'vue'
 import { getVisualization } from '@/api/visualization'
 
 const data = ref(null)
+const loading = ref(true)  // 控制 loading 状态
 
 const loadData = async () => {
-	data.value = await getVisualization()
-	console.log(data.value)
+  loading.value = true
+  try {
+    data.value = await getVisualization()
+    console.log(data.value)
+  } finally {
+    loading.value = false
+  }
 }
 
 loadData()
