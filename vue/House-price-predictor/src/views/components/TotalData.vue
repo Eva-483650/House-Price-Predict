@@ -1,7 +1,7 @@
 <template>
 	<div class="p-6">
 		<div class="text-slate-300 text-center">
-			数据总量：
+			总房源数：
 			<span
 				ref="totalCountTarget"
 				class="text-7xl ml-2 mr-2 font-bold font-[Electronic] text-gradient"
