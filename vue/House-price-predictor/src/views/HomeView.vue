@@ -42,5 +42,20 @@ import MapChart from './components/MapChart.vue'
 import VerticalBar from './components/VerticalBar.vue'
 import RadiueBar from './components/RadiueBar.vue'
 import WordCloud from './components/WordCloud.vue'
+import { ref, onMounted } from 'vue'	
+import { getVisualization } from '@/api/visualization'
+
+const data = ref(null)
+
+const loadData = async () => {
+	data.value = await getVisualization()
+	console.log(data.value)
+}
+
+loadData()
+
+// setInterval(() => {
+// 	loadData()
+// }, 3000)
 
 </script>
