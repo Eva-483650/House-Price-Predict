@@ -1,8 +1,10 @@
 # 每隔一秒发送 1/10 的json数据
 import time
 import json
+import os
 
-with open(file="result_unique_rows.json", mode="r", encoding="utf-8") as f:
+file_path = os.path.join(os.path.dirname(__file__), 'result_unique_rows.json')
+with open(file_path, mode="r", encoding="utf-8") as f:
     SOURCE_JSON = json.load(f)
 JSON_SIZE = len(SOURCE_JSON)
 PART_COUNT = 10
