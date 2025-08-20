@@ -17,9 +17,6 @@ def preprocess_data(df):
 
     # 提取总价数值（去掉"万"）
     df['总价'] = df['总价'].apply(lambda x: float(re.search(r'([\d.]+)', str(x)).group(1)))
-
-    # 提取单价数值（去掉逗号和"元/平"）
-    df['单价'] = df['单价'].apply(lambda x: float(re.search(r'([\d,]+)', str(x)).group(1).replace(',', '')))
     
     # 提取关注人数数值
     df['关注人数'] = df['关注人数'].apply(lambda x: int(re.search(r'(\d+)', str(x)).group(1)))
@@ -66,13 +63,13 @@ df = preprocess_data(df)
 orientations = ['东', '南', '西', '北', '东北', '东南', '西北', '西南']
 features = [
     "地区", "户型", "面积", "朝向_东", "朝向_南", "朝向_西", "朝向_北", "朝向_东北", "朝向_东南", "朝向_西北", "朝向_西南", "装修", 
-    "年份", "房子类型", "单价", "关注人数", "楼层"
+    "年份", "房子类型", "关注人数", "楼层"
 ]
 target = "总价"
 
 # 处理分类特征
 categorical_features = ["地区", "户型", "朝向_东", "朝向_南", "朝向_西", "朝向_北", "朝向_东北", "朝向_东南", "朝向_西北", "朝向_西南", "装修", "房子类型", "楼层"]
-numeric_features = ["面积", "年份", "单价", "关注人数"]
+numeric_features = ["面积", "年份", "关注人数"]
 
 preprocessor = ColumnTransformer(
     transformers=[
