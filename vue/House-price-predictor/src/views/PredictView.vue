@@ -6,7 +6,7 @@
       :rules="rules" 
       ref="formRef" 
       label-width="80px"
-      class="flex-[2] bg-[rgba(30,41,59,0.6)] p-6 rounded-xl flex flex-col"
+      class="flex-[2] bg-[rgba(30,41,59,0.6)] p-6 flex flex-col"
     >
       <h2 class="text-lg font-semibold mb-6">房屋信息</h2>
     <br>
@@ -48,11 +48,11 @@
         <el-input-number v-model="form.yearBuilt" :min="1900" :max="2025" :step="1" placeholder="可选" />
       </el-form-item>
 
-      <el-button type="primary" @click="submitPrediction" :loading="loading">开始预测</el-button>
+      <el-button type="primary" @click="submitPrediction" :loading="loading" style="width: 60%;margin-left: 170px;">开始预测</el-button>
     </el-form>
 
     <!-- 右侧雷达图 1/3 -->
-    <div class="flex-[1] bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex flex-col">
+    <div class="flex-[1.5] bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex flex-col">
       <h2 class="text-lg font-semibold mb-4">影响因素雷达图</h2>
     <br>
 
@@ -175,7 +175,7 @@ const submitPrediction = async () => {
 <style scoped>
 .prediction-page {
   height: 100%;
-  gap: 16px;
+  gap: 20px;
 }
 
 :deep(.dark-dropdown) {
@@ -186,6 +186,13 @@ const submitPrediction = async () => {
 .radar-chart {
   width: 100%;
   height: 100%;
+  margin-left: 50px;
 }
-.el-form-item { display: flex; flex-direction: row; gap: 6px; max-width: 90%;}
+.el-form-item { 
+  display: flex; 
+  flex-direction: row; 
+  gap: 10px; 
+  max-width: 100%;
+  }
+
 </style>

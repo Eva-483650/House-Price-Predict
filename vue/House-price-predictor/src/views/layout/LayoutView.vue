@@ -29,6 +29,10 @@
           <el-icon><Cpu /></el-icon>
           <span>房价预测</span>
         </el-menu-item>
+        <el-menu-item index="/test">
+          <el-icon><Location /></el-icon>
+          <span>实时地图</span>
+        </el-menu-item>
       </el-menu>
 
       <div class="collapse-toggle-wrapper">
@@ -41,19 +45,17 @@
       </div>
     </el-aside>
     <el-container class="main-container">
-      
       <el-main>
         <router-view></router-view>
       </el-main>
       
       <el-footer>JLU House Price Predict</el-footer>
     </el-container>
-
   </el-container>
 </template>
 
 <script setup>
-import { DataBoard, TrendCharts, Cpu, DArrowRight, DArrowLeft } from '@element-plus/icons-vue'
+import { DataBoard, TrendCharts, Cpu, DArrowRight, DArrowLeft, Location } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 
 const isCollapse = ref(true)
@@ -143,12 +145,12 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
   }
 
   .el-main {
-   padding: 20px;
-  z-index: 0;
-  color: #eceff1;
-  height: calc(100vh - 30px); // 减去 footer 高度
-  display: flex;
-  flex-direction: column;
+    padding: 20px;
+    z-index: 0;
+    color: #eceff1;
+    height: calc(100vh - 30px); // 减去 footer 高度
+    display: flex;
+    flex-direction: column;
   }
 
   .el-footer {
@@ -160,11 +162,11 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
     height: 30px;
   }
 }
-  .main-container {
-    background-image: url('@/assets/imgs/bg.jpg'); // Vite 别名
-     background-size: cover;
-    background-position: center;
-    position: relative;
-    z-index: 1; // 内容在背景上层
-  }
+.main-container {
+  background-image: url('@/assets/imgs/bg.jpg'); // Vite 别名
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  z-index: 1; // 内容在背景上层
+}
 </style>

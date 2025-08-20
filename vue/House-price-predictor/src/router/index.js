@@ -27,6 +27,10 @@ const router = createRouter({
         },
       ],
     },
+    {
+      path: '/test',
+      component: () => import('@/views/test.vue'),
+    }
   ],
 })
 
