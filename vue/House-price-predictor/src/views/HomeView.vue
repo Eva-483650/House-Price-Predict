@@ -41,13 +41,21 @@ import { getVisualization } from '@/api/visualization'
 
 const data = ref(null)
 const loading = ref(true)  // 控制 loading 状态
-
+let loadingTimer = null
 const loadData = async () => {
-  loading.value = true
+  // 延迟 300ms 才显示 loading
+  loadingTimer = setTimeout(() => {
+    loading.value = true
+  }, 300)
+
   try {
     data.value = await getVisualization()
-    console.log(data.value)
+    console.log("获取数据:", data.value)
+  } catch (err) {
+    console.error(err)
   } finally {
+    // 清除定时器
+    clearTimeout(loadingTimer)
     loading.value = false
   }
 }
