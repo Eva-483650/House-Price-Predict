@@ -1,5 +1,9 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
+import ThemeColor from '../src/style/themeColor.js'
+onMounted(() => {
+  ThemeColor()
+})
 </script>
 
 <template>
