@@ -3,7 +3,7 @@ import time
 import json
 import os
 
-file_path = os.path.join(os.path.dirname(__file__), "output.json")
+file_path = os.path.join(os.path.dirname(__file__), "data.json")
 with open(file_path, mode="r", encoding="utf-8") as f:
     SOURCE_JSON = json.load(f)
 JSON_SIZE = len(SOURCE_JSON)
@@ -32,7 +32,10 @@ def send_json():
 
 
 
-    
+    # 运行 "excel转json.py" 文件
+    os.system(f'python "{os.path.join(os.path.dirname(__file__), "excel转json.py")}"')
+
+
     return res
 
 
