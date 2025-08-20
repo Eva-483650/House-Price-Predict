@@ -10,7 +10,7 @@ const service = axios.create({
 // 请求拦截器
 service.interceptors.request.use(
 	(config) => {
-		config.headers.icode = 'input you icode'
+		config.headers.icode = 'hellosunday'
 		return config // 必须
 		// 返回配置
 	},
