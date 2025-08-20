@@ -171,9 +171,6 @@ plt.tight_layout()
 plt.savefig('不同户型单价对比.png', dpi=300, bbox_inches='tight')
 plt.show()
 
-# 保存处理后的数据
-df.to_csv('processed_real_estate_data.csv', index=False, encoding='utf-8-sig')
-
 print("\n高级统计分析:")
 print("="*50)
 
@@ -206,4 +203,3 @@ print(f"关注人数为0的房源数量: {(df['关注人数数值'] == 0).sum()}
 
 
 print("\n所有可视化图表已保存为PNG文件")
-print("处理后的数据已保存为 'processed_real_estate_data.csv'")
