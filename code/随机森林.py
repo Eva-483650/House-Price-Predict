@@ -18,72 +18,8 @@ plt.rcParams['axes.unicode_minus'] = False
 def load_and_preprocess_data(file_path):
     """读取并预处理数据"""
     # 读取Excel数据
-    df = pd.read_excel(file_path, sheet_name='houses')
-    
-    # 数据预处理函数
-    def preprocess_data(df):
-        # 提取面积数值（去掉"平米"）
-        df['面积'] = df['面积'].apply(lambda x: float(re.search(r'([\d.]+)', str(x)).group(1)))
-
-        # 提取总价数值（去掉"万"）
-        df['总价'] = df['总价'].apply(lambda x: float(re.search(r'([\d.]+)', str(x)).group(1)))
-        
-        # 提取关注人数数值
-        df['关注人数'] = df['关注人数'].apply(lambda x: int(re.search(r'(\d+)', str(x)).group(1)))
-        
-        # 提取年份数值
-        df['年份'] = df['建立时间'].apply(lambda x: int(re.search(r'(\d{4})', str(x)).group(1)))
-
-        # 提取楼层信息
-        def classify_floor(val):
-            val = str(val).strip()
-            if re.match(r'^[\u4e00-\u9fff]', val):
-                # 直接返回中文分区
-                return val[0]
-            num_match = re.search(r'\d+', val)
-            if num_match:
-                num = int(num_match.group())
-                if 1 <= num <= 5:
-                    return '低'
-                elif 6 <= num <= 10:
-                    return '中'
-                elif num >= 11:
-                    return '高'
-            return np.nan
-
-        # 应用到楼层列
-        df['楼层'] = df['楼层'].apply(classify_floor)
-
-        # 提取户型信息 - 修正映射关系
-        def map_house_type(x):
-            x = str(x).strip()
-            if '1室0厅' in x:
-                return 1
-            elif '1室1厅' in x or '2室0厅' in x:
-                return 2
-            elif '2室1厅' in x or '3室0厅' in x:
-                return 3
-            elif '2室2厅' in x or '3室1厅' in x:
-                return 4
-            elif '3室2厅' in x or '4室1厅' in x:
-                return 5
-            elif '4室2厅' in x or '5室' in x:
-                return 6
-            else:
-                return 4  # 默认值
-
-        df['户型'] = df['户型'].apply(map_house_type)
-
-        # 朝向分为八种，分别为：东、南、西、北、东北、东南、西北、西南
-        orientations = ['东', '南', '西', '北', '东北', '东南', '西北', '西南']
-        # 为每种朝向创建bool列
-        for ori in orientations:
-            df[f'朝向_{ori}'] = df['朝向'].astype(str).apply(lambda x: ori in x)
-        
-        return df
-
-    # 执行数据预处理
-    return preprocess_data(df)
+    df = pd.read_excel(file_path, sheet_name='Sheet1')
+    return df
 
 def train_random_forest(df, save_model=False):
     """训练随机森林模型"""
@@ -91,14 +27,14 @@ def train_random_forest(df, save_model=False):
     orientations = ['东', '南', '西', '北', '东北', '东南', '西北', '西南']
     features = [
         "地区", "户型", "面积", "装修", 
-        "年份", "房子类型", "关注人数", "楼层"
+        "房龄", "房子类型", "关注人数", "楼层","发布时间"
     ] + [f"朝向_{ori}" for ori in orientations]
     
     target = "总价"
 
     # 处理分类特征
-    categorical_features = ["地区", "装修", "房子类型", "楼层"]
-    numeric_features = ["户型", "面积", "年份", "关注人数"]
+    categorical_features = ["地区", "装修", "房子类型", "楼层","发布时间"]
+    numeric_features = ["户型", "面积", "房龄", "关注人数"]
     bool_features = [f"朝向_{ori}" for ori in orientations]
 
     # 创建预处理管道
@@ -193,7 +129,7 @@ def predict_new_data(model, new_data):
     orientations = ['东', '南', '西', '北', '东北', '东南', '西北', '西南']
     required_features = [
         "地区", "户型", "面积", "装修", 
-        "年份", "房子类型", "关注人数", "楼层"
+        "房龄", "房子类型", "关注人数", "楼层","发布时间"
     ] + [f"朝向_{ori}" for ori in orientations]
     
     for feature in required_features:
@@ -213,7 +149,7 @@ def main():
     """主函数"""
     # 加载并预处理数据
     print("正在加载和预处理数据...")
-    df = load_and_preprocess_data('result_unique_rows.xlsx')
+    df = load_and_preprocess_data('result_cleaned.xlsx')
     print(f"数据加载完成，共 {len(df)} 条记录")
     
     # 训练模型
