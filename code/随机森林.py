@@ -71,7 +71,7 @@ features = [
 target = "总价"
 
 # 处理分类特征
-categorical_features = ["地区", "户型", "朝向", "装修", "房子类型", "楼层"]
+categorical_features = ["地区", "户型", "朝向_东", "朝向_南", "朝向_西", "朝向_北", "朝向_东北", "朝向_东南", "朝向_西北", "朝向_西南", "装修", "房子类型", "楼层"]
 numeric_features = ["面积", "年份", "单价", "关注人数"]
 
 preprocessor = ColumnTransformer(
