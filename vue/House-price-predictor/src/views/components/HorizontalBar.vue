@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<div>【特征影响力】</div>
+		<div>【价格区间内房源数量】</div>
 		<div ref="target" class="w-full h-full"></div>
 	</div>
 </template>
