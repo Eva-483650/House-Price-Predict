@@ -4,7 +4,7 @@ from collections.abc import MutableMapping
 
 def flatten_dict(d, parent_key='', sep='_'):
     """
-    展平嵌套字典
+    Flatten nested dictionary
     """
     items = []
     for k, v in d.items():
@@ -16,78 +16,78 @@ def flatten_dict(d, parent_key='', sep='_'):
     return dict(items)
 
 def json_to_excel(json_file_path, excel_file_path):
-    # 读取JSON文件
+    # Read JSON file
     with open(json_file_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
     
-    # 创建ExcelWriter对象
+    # Create ExcelWriter object
     with pd.ExcelWriter(excel_file_path, engine='xlsxwriter') as writer:
-        # 处理regionData
+        # Process regionData
         region_df = pd.DataFrame(data['regionData']['regions'])
-        region_df.to_excel(writer, sheet_name='区域数据', index=False)
+        region_df.to_excel(writer, sheet_name='Regions', index=False)
         
-        # 处理serverData
+        # Process serverData
         server_df = pd.DataFrame(data['serverData']['servers'])
-        server_df.to_excel(writer, sheet_name='服务数据', index=False)
+        server_df.to_excel(writer, sheet_name='Servers', index=False)
         
-        # 处理riskData
+        # Process riskData
         risk_df = pd.DataFrame(data['riskData']['risks'])
-        risk_df.to_excel(writer, sheet_name='风险数据', index=False)
+        risk_df.to_excel(writer, sheet_name='Risks', index=False)
         
-        # 处理abnormalData
+        # Process abnormalData
         abnormal_df = pd.DataFrame(data['abnormalData']['abnormals'])
-        abnormal_df.to_excel(writer, sheet_name='异常数据', index=False)
+        abnormal_df.to_excel(writer, sheet_name='Abnormals', index=False)
         
-        # 处理relationData
+        # Process relationData
         relation_df = pd.DataFrame(data['relationData']['relations'])
-        relation_df.to_excel(writer, sheet_name='关系数据', index=False)
+        relation_df.to_excel(writer, sheet_name='Relations', index=False)
         
-        # 处理wordCloudData
+        # Process wordCloudData
         wordcloud_df = pd.DataFrame(data['wordCloudData']['datas'])
-        wordcloud_df.to_excel(writer, sheet_name='词云数据', index=False)
+        wordcloud_df.to_excel(writer, sheet_name='WordCloud', index=False)
         
-        # 处理totalData
+        # Process totalData
         total_df = pd.DataFrame([flatten_dict(data['totalData'])])
-        total_df.to_excel(writer, sheet_name='总计数据', index=False)
+        total_df.to_excel(writer, sheet_name='Totals', index=False)
         
-        # 处理mapData - categoryData
+        # Process mapData - categoryData
         category_data = data['mapData']['categoryData']
         map_category_rows = []
         for year, provinces in category_data.items():
             for province in provinces:
                 map_category_rows.append({
-                    '年份': year,
-                    '省份': province['name'],
-                    '值': province['value']
+                    'Year': year,
+                    'Province': province['name'],
+                    'Value': province['value']
                 })
         map_category_df = pd.DataFrame(map_category_rows)
-        map_category_df.to_excel(writer, sheet_name='地图分类数据', index=False)
+        map_category_df.to_excel(writer, sheet_name='MapCategory', index=False)
         
-        # 处理mapData - topData
+        # Process mapData - topData
         top_data = data['mapData']['topData']
         map_top_rows = []
         for year, cities in top_data.items():
             for city in cities:
                 map_top_rows.append({
-                    '年份': year,
-                    '城市': city['name'],
-                    '经度': city['value'][0],
-                    '纬度': city['value'][1],
-                    '值': city['value'][2]
+                    'Year': year,
+                    'City': city['name'],
+                    'Longitude': city['value'][0],
+                    'Latitude': city['value'][1],
+                    'Value': city['value'][2]
                 })
         map_top_df = pd.DataFrame(map_top_rows)
-        map_top_df.to_excel(writer, sheet_name='地图Top数据', index=False)
+        map_top_df.to_excel(writer, sheet_name='MapTop', index=False)
         
-        # 处理mapData - voltageLevel和colors
+        # Process mapData - voltageLevel and colors
         map_meta_df = pd.DataFrame({
-            '电压等级': data['mapData']['voltageLevel'],
-            '颜色': data['mapData']['colors'][:len(data['mapData']['voltageLevel'])]
+            'VoltageLevel': data['mapData']['voltageLevel'],
+            'Colors': data['mapData']['colors'][:len(data['mapData']['voltageLevel'])]
         })
-        map_meta_df.to_excel(writer, sheet_name='地图元数据', index=False)
+        map_meta_df.to_excel(writer, sheet_name='MapMeta', index=False)
 
-# 使用示例
+# Usage example
 if __name__ == "__main__":
-    json_file_path = r'd:\program8.19\code\template.json'  # 替换为你的JSON文件路径
-    excel_file_path = 'template.xlsx'  # 输出的Excel文件路径
+    json_file_path = r'd:\program8.19\code\template.json'  # Replace with your JSON file path
+    excel_file_path = 'data.xlsx'  # Output Excel file path
     json_to_excel(json_file_path, excel_file_path)
-    print(f"JSON数据已成功转换为Excel文件: {excel_file_path}")
+    print(f"JSON data successfully converted to Excel file: {excel_file_path}")
