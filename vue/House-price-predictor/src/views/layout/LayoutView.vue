@@ -35,11 +35,12 @@
         />
       </div>
     </el-aside>
-
     <el-container class="main-container">
+      
       <el-main>
         <router-view></router-view>
       </el-main>
+      
       <el-footer>JLU House Price Predict</el-footer>
     </el-container>
 
@@ -133,8 +134,8 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
 
   .el-main {
     padding: 20px;
-    background-color: #1e2125;  // 深灰主内容区
-    color: #eceff1;             // 主文字白灰
+    z-index: 0; // 背景在底层
+    color: #eceff1; // 主文字白灰
   }
 
   .el-footer {
@@ -143,9 +144,14 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
     justify-content: center;
     font-size: 14px;
     color: #78909c;
-    background-color: $footer-bg-color;
-    height: 40px;
+    height: 30px;
   }
 }
-
+  .main-container {
+    background-image: url('@/assets/imgs/bg.jpg'); // Vite 别名
+     background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 1; // 内容在背景上层
+  }
 </style>
