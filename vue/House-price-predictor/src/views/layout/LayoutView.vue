@@ -2,6 +2,11 @@
   <el-container class="layout-container">
     <el-aside :width="isCollapse ? '64px' : '150px'">
       <div class="aside-header">
+        <img
+          src="@/assets/imgs/icon.png"
+          alt="logo"
+          class="logo-icon"
+        />
         <h1 v-if="!isCollapse" class="logo-text">房价预测</h1>
       </div>
 
@@ -84,6 +89,11 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
       display: flex;
       align-items: center;
       padding: 0 10px;
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        margin-right: 10px;
+      }
       .logo-text {
         font-size: 20px;
         font-weight: bold;
