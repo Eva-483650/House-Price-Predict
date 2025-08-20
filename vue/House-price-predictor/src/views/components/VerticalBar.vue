@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<div>【区域分布】</div>
+		<div>【房龄区间统计】</div>
 		<div ref="target" class="w-full h-full"></div>
 	</div>
 </template>
