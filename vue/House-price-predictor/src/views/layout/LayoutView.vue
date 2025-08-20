@@ -92,7 +92,7 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
       .logo-icon {
         width: 32px;
         height: 32px;
-        margin-right: 10px;
+        margin: auto;
       }
       .logo-text {
         font-size: 20px;
