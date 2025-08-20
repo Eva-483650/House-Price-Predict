@@ -114,7 +114,7 @@ def train_random_forest(df, save_model=False):
 
     # 划分训练集和测试集
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
+        X, y, test_size=0.3, random_state=42
     )
 
     # 创建并训练随机森林模型
@@ -223,8 +223,8 @@ def main():
     # 示例：预测新数据
     print("\n示例预测：")
     # 从测试集中取几条数据作为示例
-    sample_data = X_test.head(10).copy()
-    sample_data['实际价格'] = y_test.head(10).values
+    sample_data = X_test.head(20).copy()
+    sample_data['实际价格'] = y_test.head(20).values
     
     predictions = predict_new_data(model, sample_data)
     print(predictions[['地区', '户型', '面积', '实际价格', '预测价格(万元)']].to_string(index=False))
