@@ -19,16 +19,16 @@ def extract_house_info(li):
         area_list = li.css('.flood a::text').getall()
         area = '_'.join(area_list)
         house_info = li.css('.houseInfo::text').get().split('|')
-        unit_type = house_info[0] if len(house_info) > 0 else '无户型'
-        acreage = house_info[1] if len(house_info) > 1 else '无面积'
-        path = house_info[2] if len(house_info) > 2 else '无朝向'
-        furnish = house_info[3] if len(house_info) > 3 else '无装修'
-        floor = house_info[4] if len(house_info) > 4 else '无楼层'
-        time_1 = house_info[5] if len(house_info) > 5 else '无建立时间'
-        house_type = house_info[6] if len(house_info) > 6 else '无房子类型'
+        unit_type = house_info[0] if len(house_info) >= 0 else '无户型'
+        acreage = house_info[1] if len(house_info) >= 1 else '无面积'
+        path = house_info[2] if len(house_info) >= 2 else '无朝向'
+        furnish = house_info[3] if len(house_info) >= 3 else '无装修'
+        floor = house_info[4] if len(house_info) >= 4 else '无楼层'
+        time_1 = house_info[5] if len(house_info) >= 5 else '无建立时间'
+        house_type = house_info[6] if len(house_info) >= 6 else '无房子类型'
         follow_info = li.css('.followInfo::text').get().split('/')
-        follow_man = follow_info[0] if len(follow_info) > 0 else '无关注人数'
-        updated = follow_info[1] if len(follow_info) > 1 else '无发布时间'
+        follow_man = follow_info[0] if len(follow_info) >= 0 else '无关注人数'
+        updated = follow_info[1] if len(follow_info) >= 1 else '无发布时间'
         tag_list = li.css('.tag span::text').getall()
         tag = '_'.join(tag_list) if tag_list else '无标签'
         total_price = (li.css('.totalPrice span::text').get() or '无总价') + '万'
@@ -56,13 +56,18 @@ def extract_house_info(li):
         return None
 def scrape_page(page):
     """爬取单个页面的数据"""
-    url = f'https://hf.lianjia.com/ershoufang/pg{page}/'
+    url = f'https://cd.lianjia.com/ershoufang/tianfuxinqunanqu/pg{page}/'
     headers = {
         'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36 Edg/127.0.0.0'
     }
 
     try:
-        response = requests.get(url=url, headers=headers)
+        # 设置代理IP，格式如下
+        proxies = {
+            'http': 'http://d3176594012:123456@',
+            'https': 'http://d3176594012:123456@'
+        }
+        response = requests.get(url=url, headers=headers, proxies=proxies)
         response.raise_for_status()
         selector = parsel.Selector(response.text)
         lis = selector.css('.sellListContent li')
