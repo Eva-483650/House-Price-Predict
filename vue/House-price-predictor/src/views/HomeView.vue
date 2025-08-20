@@ -1,35 +1,23 @@
 <template>
-	<div
-		class="h-screen text-white p-2 flex overflow-hidden"
-	>
-		<div class="flex-1 h-full mr-2 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
-			<!-- 横向柱状图 -->
-			<HorizontalBar class="h-1/3 box-border pb-4"  />
-			<!-- 雷达图 -->
-			<RadarBar class="h-1/3 box-border pb-4" />
-			<!-- 数据传递关系图 -->
-			<Relation class="h-1/3"/>
-		</div>
-		<div class="w-1/2 h-full mr-2 flex flex-col">
-			<!-- 数据展示图 -->
-			<TotalData
-				class="bg-opacity-50 bg-slate-800 p-3"
-			/>
-			<!-- 地图可视化 -->
-			<MapChart
-				class="bg-opacity-50 bg-slate-800 p-3 mt-2 flex-1"
-			/>
-		</div>
-		<div class="flex-1 h-full bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
-			<!-- 竖向柱状图 -->
-			<VerticalBar class="h-1/3 box-border pb-4"  />
-			<!-- 环形资源站比图 -->
-			<RadiueBar class="h-1/3 box-border pb-4"/>
-			<!-- 文档云图 -->
-			<WordCloud class="h-1/3 box-border" />
-		</div>
-	</div>
+	<div class="flex flex-1 text-white p-2 overflow-hidden" v-if="data">
+  <div class="flex-1 h-full mr-2 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
+    <HorizontalBar class="flex-1 pb-4" :data="data.regionData" />
+    <RadarBar class="flex-1 pb-4" :data="data.riskData" />
+    <Relation class="flex-1" :data="data.relationData" />
+  </div>
+  <div class="w-1/2 mr-2 flex flex-col h-full">
+    <TotalData class="flex-none bg-[rgba(30,41,59,0.6)] p-3" :data="data.totalData" />
+    <MapChart class="flex-1 bg-[rgba(30,41,59,0.6)] p-3 mt-2" :data="data.mapData" />
+  </div>
+  <div class="flex-1 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
+    <VerticalBar class="flex-1 pb-4" :data="data.serverData" />
+    <RadiueBar class="flex-1 pb-4" :data="data.abnormalData" />
+    <WordCloud class="flex-1" :data="data.wordCloudData" />
+  </div>
+</div>
+
 </template>
+
 
 
 
@@ -42,7 +30,7 @@ import MapChart from './components/MapChart.vue'
 import VerticalBar from './components/VerticalBar.vue'
 import RadiueBar from './components/RadiueBar.vue'
 import WordCloud from './components/WordCloud.vue'
-import { ref, onMounted } from 'vue'	
+import { ref } from 'vue'	
 import { getVisualization } from '@/api/visualization'
 
 const data = ref(null)
@@ -54,8 +42,8 @@ const loadData = async () => {
 
 loadData()
 
-// setInterval(() => {
-// 	loadData()
-// }, 3000)
+setInterval(() => {
+	loadData()
+}, 3000)
 
 </script>
