@@ -38,11 +38,33 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="朝向" prop="orientation">
+      <!-- <el-form-item label="朝向" prop="orientation">
         <el-select v-model="form.orientation" placeholder="可选" clearable popper-class="dark-dropdown">
           <el-option v-for="item in orientationOptions" :key="item" :label="item" :value="item" />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
+
+      <!-- ✅ 替换原来的朝向表单项 -->
+<el-form-item label="朝向" prop="orientation">
+  <el-select
+    v-model="form.orientation"
+    placeholder="可多选"
+    clearable
+    multiple
+    collapse-tags
+    collapse-tags-tooltip
+    :max-collapse-tags="2"
+    popper-class="dark-dropdown"
+  >
+    <el-option
+      v-for="item in orientationOptions"
+      :key="item"
+      :label="item"
+      :value="item"
+    />
+  </el-select>
+</el-form-item>
+
 
       <el-form-item label="建成年份" prop="yearBuilt">
         <el-input-number v-model="form.yearBuilt" :min="1900" :max="2025" :step="1" placeholder="可选" />
@@ -57,8 +79,8 @@
     <br>
 
       <div class="flex-1">
-        <RadiueBar v-if="data" class="radar-chart flex-1" :data="data.abnormalData" />
-        <div v-else class="text-center text-gray-400 mt-20">暂无数据</div>
+        <!-- <RadiueBar v-if="data" class="radar-chart flex-1" :data="data.abnormalData" /> -->
+        <!-- <div v-else class="text-center text-gray-400 mt-20">暂无数据</div> -->
       </div>
     </div>
 
@@ -106,7 +128,7 @@ const form = ref({
   rooms: null,
   halls: null,
   floor: '',
-  orientation: '',
+  orientation: [],
   yearBuilt: ''
 })
 
