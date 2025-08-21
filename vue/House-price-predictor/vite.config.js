@@ -33,7 +33,6 @@ export default defineConfig({
     },
   },
    server: {
-    hmr: true,
     port: 5175,
     proxy: {
       '/api': {
