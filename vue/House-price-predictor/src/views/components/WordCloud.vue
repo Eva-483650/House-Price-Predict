@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<div>【热门楼盘】</div>
+		<div>【热门区县】</div>
 		<div ref="target" class="w-full h-full"></div>
 	</div>
 </template>
