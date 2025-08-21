@@ -4,8 +4,8 @@
   v-if="data"
   >
   <div class="flex-1 h-full mr-2 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
-    <HorizontalBar class="flex-1 pb-4" :data="data.regionData" />
-    <RadarBar class="flex-1 pb-4" :data="data.riskData" />
+    <HorizontalBar class="flex-3 pb-4" :data="data.regionData" />
+    <RadarBar class="flex-2 pb-4" :data="data.riskData" />
     <!-- <Relation class="flex-1" :data="data.relationData" /> -->
   </div>
   <div class="w-1/2 mr-2 flex flex-col h-full">
@@ -29,7 +29,7 @@
 <script setup>
 import HorizontalBar from './components/HorizontalBar.vue'
 import RadarBar from './components/RadarBar.vue'
-import Relation from './components/Relation.vue'
+// import Relation from './components/Relation.vue'
 import TotalData from './components/TotalData.vue'
 import MapChart from './components/Mapchart.vue'
 import VerticalBar from './components/VerticalBar.vue'

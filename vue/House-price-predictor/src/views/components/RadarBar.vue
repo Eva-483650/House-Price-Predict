@@ -59,7 +59,7 @@ const renderChart = () => {
 			// 指示器文字
 			indicator: props.data.risks.map((item) => ({
 				name: item.name,
-				max: 120
+				max: 150
 			})),
 			// 不展示拆分区域
 			splitArea: {

@@ -149,7 +149,7 @@ def main():
     """主函数"""
     # 加载并预处理数据
     print("正在加载和预处理数据...")
-    df = load_and_preprocess_data('coordinates_result_cleaned.xlsx')
+    df = load_and_preprocess_data('coordinates_result_with_avg_price.xlsx')
     print(f"数据加载完成，共 {len(df)} 条记录")
     
     #分离经纬度
