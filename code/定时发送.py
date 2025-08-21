@@ -1,4 +1,4 @@
-# 每隔 3 秒发送 10% 的json数据，每次递增10%
+# 每隔 7 秒发送 10% 的json数据，每次递增10%
 import time
 import json
 import os
@@ -48,7 +48,7 @@ def get_data():
         
     excl_SIZE = len(df)
     PART_COUNT = 30
-    DELAY = 3
+    DELAY = 7
 
     # 假设要提取 '列名' 这一列，从 start 到 end 行（行号从 0 开始）
     def send_excl():
