@@ -1,187 +1,221 @@
 <template>
-	<div>
-		<div>【特征影响力】</div>
-		<div ref="target" class="w-full h-full"></div>
-	</div>
+  <div class="feature-bar">
+    <div class="header">【特征影响力】</div>
+    <div ref="chartRef" class="chart"></div>
+
+    <!-- 简单空态 -->
+    <div v-if="!hasData" class="empty">
+      暂无数据
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
 import * as echarts from 'echarts'
 
-const props = defineProps({
-	data: {
-		type: Object,
-		required: true
-	}
-})
-
-const target = ref(null)
-let mChart = null
-onMounted(() => {
-	mChart = echarts.init(target.value)
-	renderChart()
-})
-
 /**
- * 双环形图绘制原理：
- * 1. 环形图通过饼图绘制。内外边距的距离减小，即为环形。环形中心点需要不断改变，否则会重叠
- * 2. 环形图绘制分为 上层和底层 两部分。上层作为绘制进度，底层作为背景图
- * 3. 依据 getSeriesData 生成对应的 上层和底层 series 数据，进行渲染
+ * 传入数据格式：
+ * props.data = {
+ *   abnormals: [{ name: string, value: number }, ...]
+ * }
  */
-const getSeriesData = () => {
-	const series = []
+const props = defineProps({
+  data: {
+    type: Object,
+    required: true
+  },
+  // 可选：最多显示多少项（默认显示全部）
+  maxItems: {
+    type: Number,
+    default: 0
+  },
+  // 可选：是否显示 TopN 高亮
+  highlightTopN: {
+    type: Number,
+    default: 3
+  }
+})
 
-	props.data.abnormals.forEach((item, index) => {
-		// 上层环形绘制
-		series.push({
-			name: item.name,
-			// 使用饼图绘制，减少饼图宽度即为环形图
-			type: 'pie',
-			// 逆时针排布
-			clockWise: false,
-			// 不展示鼠标移入动画
-			hoverAnimation: false,
-			// 半径位置，需要依次递减，否则会重复在一处进行展示
-			radius: [73 - index * 15 + '%', 68 - index * 15 + '%'],
-			// 中心点
-			center: ['55%', '55%'],
-			// 不展示 label
-			label: { show: false },
-			// 数据配置
-			data: [
-				// 设置数据与名称
-				{ value: item.value, name: item.name },
-				// 最大数据，展示比例
-				{
-					value: 1000,
-					name: '',
-					itemStyle: { color: 'rgba(0,0,0,0)', borderWidth: 0 },
-					tooltip: { show: false },
-					hoverAnimation: false
-				}
-			]
-		})
+const chartRef = ref(null)
+let chart = null
 
-		// 底层图
-		series.push({
-			name: item.name,
-			type: 'pie',
-			// 图形不响应事件
-			silent: true,
-			// z-index: 置于底层
-			z: 1,
-			// 逆时针排布
-			clockWise: false,
-			// 不展示鼠标移入动画
-			hoverAnimation: false,
-			// 半径位置，需要依次递减，否则会重复在一处进行展示
-			radius: [73 - index * 15 + '%', 68 - index * 15 + '%'],
-			// 中心点
-			center: ['55%', '55%'],
-			// 不展示 label
-			label: { show: false },
-			// 数据
-			data: [
-				// 绘制底线 75%
-				{
-					value: 7.5,
-					itemStyle: { color: 'rgb(3, 31, 62)', borderWidth: 0 },
-					tooltip: { show: false },
-					hoverAnimation: false
-				},
-				// 绘制底线 25% 透明区域
-				{
-					value: 2.5,
-					name: '',
-					itemStyle: { color: 'rgba(0,0,0,0)', borderWidth: 0 },
-					tooltip: { show: false },
-					hoverAnimation: false
-				}
-			]
-		})
-	})
+const list = computed(() => Array.isArray(props.data?.abnormals) ? props.data.abnormals : [])
+const hasData = computed(() => list.value.length > 0)
 
-	return series
+/** 归一 + 排序 + 截断 */
+const sortedData = computed(() => {
+  const arr = list.value
+    .map(d => ({ name: String(d?.name ?? ''), value: Number(d?.value ?? 0) }))
+    .filter(d => d.name && Number.isFinite(d.value))
+
+  arr.sort((a, b) => b.value - a.value)
+  if (props.maxItems > 0) return arr.slice(0, props.maxItems)
+  return arr
+})
+
+const totalValue = computed(() => {
+  return sortedData.value.reduce((s, d) => s + d.value, 0)
+})
+
+/** 颜色：TopN 高亮，其余统一 */
+const colorForIndex = (i) => {
+  if (i < props.highlightTopN) {
+    // 高亮（可换成你项目主色）
+    return '#22d3ee' // cyan-400
+  }
+  return '#60a5fa' // blue-400
 }
 
-const renderChart = () => {
-	const options = {
-		// 图例配置
-		legend: {
-			show: true,
-			// 图例色块
-			icon: 'circle',
-			// 位置
-			top: '14%',
-			left: '60%',
-			// 展示数据
-			data: props.data.abnormals.map((item) => item.name),
-			// 总宽度（一列）
-			width: -5,
-			// 每个色块的宽
-			itemWidth: 10,
-			// 每个色块的高度
-			itemHeight: 10,
-			// item 间距
-			itemGap: 6,
-			// 展示内容
-			formatter: function (name) {
-				return '{title|' + name + '}'
-			},
-			// 字体配置
-			textStyle: {
-				rich: {
-					title: {
-						fontSize: 12,
-						lineHeight: 5,
-						color: 'rgba(255,255,255,0.8)'
-					}
-				}
-			}
-		},
-		// 提示层
-		tooltip: {
-			show: true,
-			trigger: 'item',
-			formatter: '{a}<br>{b}:{c}({d}%)'
-		},
-		// Y 轴展示选项
-		yAxis: [
-			{
-				type: 'category',
-				// 反向展示
-				inverse: true,
-				// 不展示轴线
-				axisLine: {
-					show: false
-				},
-				// 不展示刻度
-				axisTick: {
-					show: false
-				}
-			}
-		],
-		// X 轴不展示
-		xAxis: [
-			{
-				show: false
-			}
-		],
-		// 每两个标记一条线
-		series: getSeriesData()
-	}
+/** 构建并渲染图表 */
+const render = () => {
+  if (!chart || !hasData.value) return
 
-	mChart.setOption(options)
+  const names = sortedData.value.map(d => d.name)
+  const values = sortedData.value.map(d => d.value)
+  const maxVal = Math.max(0, ...values)
+
+  chart.setOption({
+    backgroundColor: 'transparent',
+    grid: {
+      top: 12,
+      bottom: 12,
+	  left:0,
+	  right:80,
+      containLabel: true
+    },
+    tooltip: {
+      trigger: 'item',
+      formatter: (p) => {
+        const v = p.value ?? 0
+        const pct = totalValue.value > 0 ? (v / totalValue.value * 100) : 0
+        return `${p.name}<br/>值：${fmtNum(v)}<br/>占比：${pct.toFixed(1)}%`
+      }
+    },
+    xAxis: {
+      type: 'value',
+      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.25)' } },
+      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } },
+      axisLabel: {
+        color: 'rgba(255,255,255,0.8)'
+      },
+      max: maxVal === 0 ? 1 : undefined
+    },
+    yAxis: {
+      type: 'category',
+      data: names,
+      inverse: false,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: {
+        color: 'rgba(255,255,255,0.9)',
+        // 长名称省略
+        formatter: (val) => truncate(val, 14)
+      }
+    },
+    series: [{
+      type: 'bar',
+      data: values.map((v, i) => ({
+        value: v,
+        itemStyle: { color: colorForIndex(i) }
+      })),
+      barWidth: 16,
+      emphasis: { focus: 'series' },
+      label: {
+        show: true,
+        position: 'right',
+        color: 'rgba(255,255,255,0.95)',
+        formatter: (p) => {
+          const v = p.value ?? 0
+          const pct = totalValue.value > 0 ? (v / totalValue.value * 100) : 0
+          return `${fmtNum(v)} (${pct.toFixed(1)}%)`
+        }
+      },
+      // 圆角
+      itemStyle: {
+        borderRadius: [4, 4, 4, 4]
+      },
+      // 动画
+      animationDuration: 500,
+      animationEasing: 'quadraticOut'
+    }],
+    // 自定义 legend：用文本说明 TopN（如需原生 legend 可加 legend 配置）
+    title: [
+      props.highlightTopN > 0 && sortedData.value.length > 0 ? {
+        text: `Top ${Math.min(props.highlightTopN, sortedData.value.length)} 高亮`,
+        right: 8,
+        top: 8,
+        textStyle: { color: 'rgba(255,255,255,0.6)', fontSize: 12, fontWeight: 400 }
+      } : null
+    ].filter(Boolean)
+  }, true)
 }
 
-// 监听数据的变化，重新渲染图表
+/** 工具函数 */
+function fmtNum(n) {
+  // 大数友好显示：12,345 / 1.2万 / 3.4亿（按需调整）
+  if (!Number.isFinite(n)) return n
+  if (n >= 1e8) return (n / 1e8).toFixed(1) + '亿'
+  if (n >= 1e4) return (n / 1e4).toFixed(1) + '万'
+  return n.toLocaleString()
+}
+function truncate(s, max = 14) {
+  return s && s.length > max ? (s.slice(0, max) + '…') : s
+}
+
+/** 生命周期 */
+const handleResize = () => chart && chart.resize()
+
+onMounted(() => {
+  if (chartRef.value) {
+    chart = echarts.init(chartRef.value)
+    if (hasData.value) render()
+    window.addEventListener('resize', handleResize)
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleResize)
+  if (chart) {
+    chart.dispose()
+    chart = null
+  }
+})
+
+/** 监听数据变化重绘 */
 watch(
-	() => props.data,
-	() => {
-		renderChart()
-	}
+  () => props.data,
+  () => {
+    if (!chart) return
+    if (hasData.value) render()
+    else chart.clear()
+  },
+  { deep: true }
 )
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.feature-bar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+}
+.header {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.chart {
+  width: 100%;
+  height: 360px; /* 可按容器需要调整高度 */
+}
+.empty {
+  position: absolute;
+  inset: 0 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.6);
+  pointer-events: none;
+}
+</style>

@@ -149,12 +149,13 @@ $collapse-btn-hover: #00bcd4;   // 收缩按钮悬停亮蓝
   }
 
   .el-main {
-    padding: 20px;
+    padding: 15px;
     z-index: 0;
     color: #eceff1;
     height: calc(100vh - 30px); // 减去 footer 高度
     display: flex;
     flex-direction: column;
+    // border-radius: 16px; // 新增圆角
   }
 
   .el-footer {

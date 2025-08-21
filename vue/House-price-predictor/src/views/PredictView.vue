@@ -79,7 +79,7 @@
     <br>
 
       <div class="flex-1">
-        <!-- <RadiueBar v-if="data" class="radar-chart flex-1" :data="data.abnormalData" /> -->
+        <RadiueBar v-if="data" class="radar-chart flex-1" :data="data.abnormalData" />
         <!-- <div v-else class="text-center text-gray-400 mt-20">暂无数据</div> -->
       </div>
     </div>
@@ -117,8 +117,9 @@
 <script setup>
 import { ref } from 'vue'
 import RadiueBar from './components/RadiueBar.vue'
-import axios from 'axios'
-import { getVisualization } from '@/api/visualization'
+// import axios from 'axios'
+// import { getVisualization } from '@/api/visualization'
+import testData from '../api/data.json'
 
 const formRef = ref(null)
 
@@ -156,42 +157,47 @@ const prediction = ref({ priceRange: [0,0], factors: [] })
 const showResult = ref(false)
 
 const data = ref(null)
-let loadingTimer = null
-
-const loadData = async () => {
-  loadingTimer = setTimeout(() => {
-    loading.value = true
-  }, 300)
-  try {
-    data.value = await getVisualization()
-  } catch (err) {
-    console.error(err)
-  } finally {
-    clearTimeout(loadingTimer)
-    loading.value = false
-  }
+// let loadingTimer = null
+const loadData = () => { 
+  data.value=testData
+  console.log("获取数据:", data.value)
 }
+
 loadData()
-setInterval(() => { loadData() }, 3000)
+// const loadData = async () => {
+//   loadingTimer = setTimeout(() => {
+//     loading.value = true
+//   }, 300)
+//   try {
+//     data.value = await getVisualization()
+//   } catch (err) {
+//     console.error(err)
+//   } finally {
+//     clearTimeout(loadingTimer)
+//     loading.value = false
+//   }
+// }
+// loadData()
+// setInterval(() => { loadData() }, 3000)
 
-const submitPrediction = async () => {
-  formRef.value.validate(async valid => {
-    if (!valid) return
-    loading.value = true
-    try {
-      const { data } = await axios.post('/api/predict', form.value)
-      // 保证即使返回空数据也有弹窗
-      prediction.value = data || { priceRange: [0,0], factors: [] }
-      showResult.value = true
-    } catch (err) {
-      console.error(err)
-      prediction.value = { priceRange: [0,0], factors: [] }
-      showResult.value = true
-    } finally {
-      loading.value = false
-    }
-  })
-}
+// const submitPrediction = async () => {
+//   formRef.value.validate(async valid => {
+//     if (!valid) return
+//     loading.value = true
+//     try {
+//       const { data } = await axios.post('/api/predict', form.value)
+//       // 保证即使返回空数据也有弹窗
+//       prediction.value = data || { priceRange: [0,0], factors: [] }
+//       showResult.value = true
+//     } catch (err) {
+//       console.error(err)
+//       prediction.value = { priceRange: [0,0], factors: [] }
+//       showResult.value = true
+//     } finally {
+//       loading.value = false
+//     }
+//   })
+// }
 </script>
 
 <style scoped>
