@@ -3,21 +3,21 @@
   class="flex flex-1 text-white p-2 overflow-hidden" 
   v-if="data"
   >
-  <div class="flex-1 h-full mr-2 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
+  <div class="flex-1 h-full mr-2 bg-[rgba(30,41,59,0.4)] p-3 flex flex-col">
     <HorizontalBar class="flex-3 pb-4" :data="data.regionData" />
     <RadarBar class="flex-2 pb-4" :data="data.riskData" />
     <!-- <Relation class="flex-1" :data="data.relationData" /> -->
   </div>
   <div class="w-1/2 mr-2 flex flex-col h-full">
-    <TotalData class="flex-none bg-[rgba(30,41,59,0.6)] p-3" :data="data.totalData" />
-    <MapChart class="flex-1 bg-[rgba(30,41,59,0.6)] p-3 mt-2" :data="data.mapData" />
+    <TotalData class="flex-none bg-[rgba(30,41,59,0.4)] p-3" :data="data.totalData" />
+    <MapChart class="flex-1 bg-[rgba(30,41,59,0.4)] p-3 mt-2" :data="data.mapData" />
     <!-- <RadarBar class="flex-3 bg-[rgba(30,41,59,0.6)] p-3" :data="data.riskData" /> -->
   
   </div>
-  <div class="flex-1 bg-[rgba(30,41,59,0.6)] p-3 flex flex-col">
+  <div class="flex-1 bg-[rgba(30,41,59,0.4)] p-3 flex flex-col">
     <VerticalBar class="flex-1 pb-4" :data="data.serverData" />
     <RadiueBar class="flex-1 pb-4" :data="data.abnormalData" />
-    <WordCloud class="flex-1" :data="data.wordCloudData" />
+    <WordCloud class="flex-1 " :data="data.wordCloudData" />
   </div>
 </div>
 

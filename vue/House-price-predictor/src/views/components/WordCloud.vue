@@ -1,7 +1,7 @@
 <template>
 	<div>
 		<div>【热门区县】</div>
-		<div ref="target" class="w-full h-full"></div>
+		<div ref="target" class="w-full h-full" ></div>
 	</div>
 </template>
 
@@ -13,7 +13,7 @@ import 'echarts-wordcloud'
 const props = defineProps({
 	data: {
 		type: Object,
-		required: true
+		required:true
 	}
 })
 

@@ -39,7 +39,7 @@ const renderChart = () => {
 			// 居中
 			center: ['50%', '50%'],
 			// 边境
-			radius: '70%',
+			radius: '60%',
 			// 开始的角度（可以避免绘制到边框之外）
 			startAngle: 120,
 			// 轴线配置
