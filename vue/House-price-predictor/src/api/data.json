@@ -4,27 +4,27 @@
       {
         "id": 1,
         "name": "锦江区",
-        "value": 21
+        "value": 0
       },
       {
         "id": 2,
         "name": "青羊区",
-        "value": 9
+        "value": 0
       },
       {
         "id": 3,
         "name": "金牛区",
-        "value": 131
+        "value": 0
       },
       {
         "id": 4,
         "name": "武侯区",
-        "value": 98
+        "value": 0
       },
       {
         "id": 5,
         "name": "成华区",
-        "value": 158
+        "value": 0
       },
       {
         "id": 6,
@@ -44,17 +44,17 @@
       {
         "id": 9,
         "name": "温江区",
-        "value": 2
+        "value": 292
       },
       {
         "id": 10,
         "name": "双流区",
-        "value": 244
+        "value": 104
       },
       {
         "id": 11,
         "name": "郫都区",
-        "value": 2
+        "value": 261
       },
       {
         "id": 12,
@@ -64,17 +64,17 @@
       {
         "id": 13,
         "name": "都江堰市",
-        "value": 0
+        "value": 7
       },
       {
         "id": 14,
         "name": "彭州市",
-        "value": 3
+        "value": 0
       },
       {
         "id": 15,
         "name": "邛崃市",
-        "value": 0
+        "value": 3
       },
       {
         "id": 16,
@@ -89,17 +89,17 @@
       {
         "id": 18,
         "name": "金堂县",
-        "value": 3
+        "value": 0
       },
       {
         "id": 19,
         "name": "大邑县",
-        "value": 0
+        "value": 5
       },
       {
         "id": 20,
         "name": "蒲江县",
-        "value": 1
+        "value": 0
       }
     ]
   },
@@ -107,33 +107,33 @@
     "servers": [
       {
         "id": 1,
-        "name": "房龄 1~5年",
-        "value": 319
+        "name": "房龄 0~3年",
+        "value": 77
       },
       {
         "id": 2,
-        "name": "房龄 5~9年",
-        "value": 269
+        "name": "房龄 3~7年",
+        "value": 366
       },
       {
         "id": 3,
-        "name": "房龄 9~14年",
-        "value": 49
+        "name": "房龄 7~11年",
+        "value": 151
       },
       {
         "id": 4,
-        "name": "房龄 14~18年",
-        "value": 30
+        "name": "房龄 11~14年",
+        "value": 45
       },
       {
         "id": 5,
-        "name": "房龄 18~22年",
-        "value": 2
+        "name": "房龄 14~18年",
+        "value": 24
       },
       {
         "id": 6,
-        "name": "房龄 22~27年",
-        "value": 3
+        "name": "房龄 18~22年",
+        "value": 9
       }
     ]
   },
@@ -142,42 +142,42 @@
       {
         "id": 1,
         "name": "户型一",
-        "value": 1
+        "value": 2
       },
       {
         "id": 2,
         "name": "户型二",
-        "value": 27
+        "value": 17
       },
       {
         "id": 3,
         "name": "户型三",
-        "value": 73
+        "value": 92
       },
       {
         "id": 4,
         "name": "户型四",
-        "value": 168
+        "value": 191
       },
       {
         "id": 5,
         "name": "户型五",
-        "value": 259
+        "value": 262
       },
       {
         "id": 6,
         "name": "户型六",
-        "value": 134
+        "value": 101
       },
       {
         "id": 7,
         "name": "户型七",
-        "value": 6
+        "value": 5
       },
       {
         "id": 8,
         "name": "户型八",
-        "value": 4
+        "value": 2
       }
     ]
   },
