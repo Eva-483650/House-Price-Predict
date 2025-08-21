@@ -33,6 +33,10 @@
           <el-icon><Location /></el-icon>
           <span>实时地图</span>
         </el-menu-item>
+        <el-menu-item index="/test2">
+  <el-icon><Histogram  /></el-icon>
+  <span>价格热图</span>
+</el-menu-item>
       </el-menu>
 
       <div class="collapse-toggle-wrapper">
@@ -55,7 +59,7 @@
 </template>
 
 <script setup>
-import { DataBoard, TrendCharts, Cpu, DArrowRight, DArrowLeft, Location } from '@element-plus/icons-vue'
+import { DataBoard, TrendCharts, Cpu, DArrowRight, DArrowLeft, Location,Histogram  } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 
 const isCollapse = ref(true)

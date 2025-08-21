@@ -6,50 +6,50 @@
 				ref="totalCountTarget"
 				class="text-7xl ml-2 mr-2 font-bold font-[Electronic] text-gradient"
 			>
-				679,473,929
+				457, 138
 			</span>
 			条记录
 		</div>
 		<div class="mt-3 flex flex-wrap">
 			<div class="w-1/3 text-center text-slate-400 text-sm">
-				华北：
+				金牛区：
 				<span ref="city1" class="text-[#5DC5EF] text-3xl font-[Electronic]">
-					8,778,988
+					58, 942
 				</span>
 			</div>
 			<div class="w-1/3 text-center text-slate-400 text-sm">
-				东北：<span
+				成华区：<span
 					ref="city2"
 					class="text-[#5DC5EF] text-3xl font-[Electronic]"
-					>8,778,988</span
+					>52, 107</span
 				>
 			</div>
 			<div class="w-1/3 text-center text-slate-400 text-sm">
-				华东：<span
+				高新区：<span
 					ref="city3"
 					class="text-[#5DC5EF] text-3xl font-[Electronic]"
-					>8,778,988</span
+					>48, 635</span
 				>
 			</div>
 			<div class="w-1/3 text-center text-slate-400 text-sm">
-				中南：<span
+				武侯区：<span
 					ref="city4"
 					class="text-[#5DC5EF] text-3xl font-[Electronic]"
-					>8,778,988</span
+					>45, 888</span
 				>
 			</div>
 			<div class="w-1/3 text-center text-slate-400 text-sm">
-				西南：<span
+				天府新区：<span
 					ref="city5"
 					class="text-[#5DC5EF] text-3xl font-[Electronic]"
-					>8,778,988</span
+					>42, 101</span
 				>
 			</div>
 			<div class="w-1/3 text-center text-slate-400 text-sm">
-				西北：<span
+				双流区：<span
 					ref="city6"
 					class="text-[#5DC5EF] text-3xl font-[Electronic]"
-					>8,778,988</span
+					>38, 776</span
 				>
 			</div>
 		</div>
