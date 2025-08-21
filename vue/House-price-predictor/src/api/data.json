@@ -29,7 +29,7 @@
       {
         "id": 6,
         "name": "龙泉驿区",
-        "value": 0
+        "value": 123
       },
       {
         "id": 7,
@@ -39,22 +39,22 @@
       {
         "id": 8,
         "name": "新都区",
-        "value": 0
+        "value": 1
       },
       {
         "id": 9,
         "name": "温江区",
-        "value": 113
+        "value": 0
       },
       {
         "id": 10,
         "name": "双流区",
-        "value": 1
+        "value": 4
       },
       {
         "id": 11,
         "name": "郫都区",
-        "value": 169
+        "value": 157
       },
       {
         "id": 12,
@@ -64,7 +64,7 @@
       {
         "id": 13,
         "name": "都江堰市",
-        "value": 4
+        "value": 3
       },
       {
         "id": 14,
@@ -94,7 +94,7 @@
       {
         "id": 19,
         "name": "大邑县",
-        "value": 1
+        "value": 0
       },
       {
         "id": 20,
@@ -104,7 +104,38 @@
     ]
   },
   "serverData": {
-    "servers": []
+    "servers": [
+      {
+        "id": 1,
+        "name": "房龄 1~5年",
+        "value": 122
+      },
+      {
+        "id": 2,
+        "name": "房龄 5~9年",
+        "value": 121
+      },
+      {
+        "id": 3,
+        "name": "房龄 9~13年",
+        "value": 34
+      },
+      {
+        "id": 4,
+        "name": "房龄 13~17年",
+        "value": 9
+      },
+      {
+        "id": 5,
+        "name": "房龄 17~21年",
+        "value": 1
+      },
+      {
+        "id": 6,
+        "name": "房龄 21~25年",
+        "value": 1
+      }
+    ]
   },
   "riskData": {
     "risks": [
@@ -116,22 +147,22 @@
       {
         "id": 2,
         "name": "户型二",
-        "value": 3
+        "value": 17
       },
       {
         "id": 3,
         "name": "户型三",
-        "value": 47
+        "value": 33
       },
       {
         "id": 4,
         "name": "户型四",
-        "value": 76
+        "value": 86
       },
       {
         "id": 5,
         "name": "户型五",
-        "value": 111
+        "value": 102
       },
       {
         "id": 6,
@@ -146,7 +177,7 @@
       {
         "id": 8,
         "name": "户型八",
-        "value": 1
+        "value": 0
       }
     ]
   },
