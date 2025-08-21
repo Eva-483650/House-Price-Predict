@@ -106,10 +106,6 @@ def count_houses(current_data):
             if_sheet_exists="replace"
     ) as writer:
         df_regions.to_excel(writer, sheet_name="Regions", index=False)
-    if os.path.exists(excel_to_json_path):
-        os.system(f'python "{excel_to_json_path}"')
-    else:
-        print("excel转json.py 文件不存在")
 
 def count_house_age_stages(current_data):
     if current_data.empty:
@@ -154,43 +150,48 @@ def count_house_age_stages(current_data):
             if_sheet_exists="replace"
     ) as writer:
         df_servers.to_excel(writer, sheet_name="Servers", index=False)
-    if os.path.exists(excel_to_json_path):
-        os.system(f'python "{excel_to_json_path}"')
-    else:
-        print("excel转json.py 文件不存在")
 
-def count_map_top(current_data, update_count):
+
+def count_map_top_all_batches():
     """
-    将当前批次数据中的经度和纬度写入 MapTop 工作表
-    id = 更新次数 % 10，如果余数为 0，则写入 10
+    生成 categoryData sheet：每个批次（0~9），各区 name/value（房源数）、经度、纬度
+    用于地图柱状图
     """
-    if current_data.empty:
+    if df.empty:
         return
-    id_value = update_count % 10
-    if id_value == 0:
-        id_value = 10
-
-    df_map = pd.DataFrame({
-        "Year": [id_value] * len(current_data),
-        "Name": current_data["区县"].values,
-        "Longitude": current_data["经度"].values,
-        "Latitude": current_data["纬度"].values,
-        "Value": current_data["区县单价均值"].values
-    })
-
     excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
+    part_size = excl_SIZE // PART_COUNT
+
+    # categoryData sheet结构：Batch, Name, Value, Longitude, Latitude
+    category_rows = []
+
+    for batch in range(PART_COUNT):
+        start = batch * part_size
+        end = start + part_size
+        batch_data = df.iloc[start:end]
+
+        # 统计各区房源数
+        district_count = batch_data['区县'].value_counts().to_dict()
+        for name, value in district_count.items():
+            # 取该区的第一个房源的经纬度
+            row = batch_data[batch_data['区县'] == name].iloc[0]
+            category_rows.append({
+                "Batch": batch,
+                "Name": name,
+                "Value": value,
+                "Longitude": row.get("经度", 0),
+                "Latitude": row.get("纬度", 0)
+            })
+
+    # 写入 categoryData sheet
+    df_category = pd.DataFrame(category_rows)
     with pd.ExcelWriter(
         excel_path,
         engine="openpyxl",
         mode="a",
         if_sheet_exists="replace"
     ) as writer:
-        df_map.to_excel(writer, sheet_name="MapTop", index=False)
-
-    if os.path.exists(excel_to_json_path):
-        os.system(f'python "{excel_to_json_path}"')
-    else:
-        print("excel转json.py 文件不存在")
+        df_category.to_excel(writer, sheet_name="categoryData", index=False)
 
 def fixed_word_cloud_data():
     # 参考 data 备用别改.json 的 wordCloudData
@@ -259,19 +260,16 @@ with pd.ExcelWriter(
     df_abnormal.to_excel(writer, sheet_name="abnormalData", index=False)
 
 if __name__ == "__main__":
-    print("开始循环，每隔7秒更新一次JSON文件...")
+    print("开始循环，每隔7秒更新一次Excel文件...")
     update_count = 0
+    # 只需在循环外调用一次
+    count_map_top_all_batches()
     while True:
         update_count += 1
         current_data = send_excl()
         count_houses(current_data)
         count_house_age_stages(current_data)
         count_size(current_data)
-        count_map_top(current_data, update_count)  # 新增：写入 MapTop
-        # 固定 wordCloudData
-        json_file_path = os.path.join(os.path.dirname(__file__), "data.json")
-        if os.path.exists(json_file_path):
-            insert_word_cloud_data_to_json(json_file_path)
-            insert_abnormal_data_to_json(json_file_path)
-        print(f"{time.ctime()} 已更新JSON文件 (第 {update_count} 次)")
+        # 不再每次写入MapTop，只在启动时一次性写入
+        print(f"{time.ctime()} 已更新Excel文件 (第 {update_count} 次)")
         time.sleep(DELAY)

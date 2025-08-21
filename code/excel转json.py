@@ -85,14 +85,13 @@ def excel_to_json(excel_file_path, json_file_path):
         elif sheet_name == "Totals":
             result["totalData"] = df.iloc[0].to_dict()
             
-        elif sheet_name == "MapCategory":
+        elif sheet_name == "categoryData":
             for _, row in df.iterrows():
-                year = str(row["Year"])
-                if year not in result["mapData"]["categoryData"]:
-                    result["mapData"]["categoryData"][year] = []
-                
-                result["mapData"]["categoryData"][year].append({
-                    "name": row["Province"],
+                batch = str(row["Batch"])
+                if batch not in result["mapData"]["categoryData"]:
+                    result["mapData"]["categoryData"][batch] = []
+                result["mapData"]["categoryData"][batch].append({
+                    "name": row["Name"],
                     "value": int(row["Value"])
                 })
                 
