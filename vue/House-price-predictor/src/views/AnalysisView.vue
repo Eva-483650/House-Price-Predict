@@ -8,18 +8,8 @@
         <!-- 区域 -->
         <div class="filter-item w-full">
           <span class="mb-1">区域：</span>
-          <el-select 
-            v-model="filters.region" 
-            placeholder="请选择区域" 
-            clearable
-            class="w-full"
-            popper-class="dark-dropdown"
-          >
-            <el-option 
-              v-for="item in regionOptions"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value" />
+          <el-select v-model="filters.region" placeholder="请选择区域" clearable class="w-full" popper-class="dark-dropdown">
+            <el-option v-for="item in regionOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </div>
 
@@ -38,34 +28,19 @@
         </div>
 
         <!-- 户型输入：左右布局 -->
- <!-- 户型输入：左右布局 -->
-<el-form-item label="户型" required>
-  <div class="flex gap-2 w-full">
-    <!-- 几室 -->
-    <el-form-item prop="rooms" class="flex-1 mb-0">
-      <el-input-number
-        v-model="filters.rooms"
-        :min="1"
-        :step="1"
-        placeholder="几室"
-        style="width: 100%;"
-      />
-    </el-form-item>
-
-    <!-- 几厅 -->
-    <el-form-item prop="halls" class="flex-1 mb-0">
-      <el-input-number
-        v-model="filters.halls"
-        :min="1"
-        :step="1"
-        placeholder="几厅"
-        style="width: 100%;"
-      />
-    </el-form-item>
-  </div>
-</el-form-item>
-
-
+        <div class="filter-item-house w-full flex gap-2 items-center">
+          <span>户型：</span>
+          <el-input
+            v-model.number="filters.rooms"
+            placeholder="几室"
+            style="width: 40%;"
+          ></el-input>
+          <el-input
+            v-model.number="filters.halls"
+            placeholder="几厅"
+            style="width: 40%;"
+          ></el-input>
+        </div>
 
         <el-button type="primary" @click="submitForm" class="mt-2 w-full">查询</el-button>
       </el-form>
@@ -74,7 +49,7 @@
     <!-- 数据展示 -->
     <div class="data-panel bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex-1 ml-6">
       <h2 class="text-lg font-semibold mb-4">数据结果</h2>
-        <br>
+      <br>
       <el-skeleton v-if="loading" rows="5" animated class="w-full" />
       <div v-else class="w-full">
         <pre v-if="analysisData">{{ analysisData }}</pre>
@@ -94,8 +69,8 @@ const filters = ref({
   region: "",
   areaRange: [50, 200],
   priceRange: [50, 500],
-  rooms: null,  
-  halls: null   
+  rooms: null,
+  halls: null
 });
 
 const rules = {
@@ -120,18 +95,18 @@ const regionOptions = [
 ];
 
 const fetchAnalysisData = async () => {
-  // try {
-  //   loading.value = true;
-  //   const { data } = await axios.get("/api/analysis_data", {
-  //     params: filters.value
-  //   });
-  //   analysisData.value = data && Object.keys(data).length ? data : null;
-  // } catch (err) {
-  //   ElMessage.error("获取数据失败");
-  //   analysisData.value = null;
-  // } finally {
-  //   loading.value = false;
-  // }
+  try {
+    loading.value = true;
+    const { data } = await axios.get("/api/analysis_data", {
+      params: filters.value
+    });
+    analysisData.value = data && Object.keys(data).length ? data : null;
+  } catch (err) {
+    ElMessage.error("获取数据失败");
+    analysisData.value = null;
+  } finally {
+    loading.value = false;
+  }
 };
 
 const submitForm = () => {
@@ -154,10 +129,10 @@ fetchAnalysisData();
 </script>
 
 <style scoped>
-.analysis-container { 
-  display: flex; 
-  flex-direction: row; 
-  height: 100%; 
+.analysis-container {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
 }
 
 .filter-panel {
@@ -184,7 +159,7 @@ fetchAnalysisData();
 }
 
 :deep(.dark-dropdown) {
-  background-color: rgba(30,41,59,0.9);
+  background-color: rgba(30, 41, 59, 0.9);
   color: #fff;
 }
 </style>
