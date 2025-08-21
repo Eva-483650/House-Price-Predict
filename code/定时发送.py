@@ -172,9 +172,10 @@ def count_map_top(current_data, update_count):
 
     df_map = pd.DataFrame({
         "Year": [id_value] * len(current_data),
-        "Name": current_data["地区"].values,
+        "Name": current_data["区县"].values,
         "Longitude": current_data["经度"].values,
-        "Latitude": current_data["纬度"].values
+        "Latitude": current_data["纬度"].values,
+        "Value": current_data["区县单价均值"].values
     })
 
     excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
@@ -191,6 +192,71 @@ def count_map_top(current_data, update_count):
     else:
         print("excel转json.py 文件不存在")
 
+def fixed_word_cloud_data():
+    # 参考 data 备用别改.json 的 wordCloudData
+    return [
+        {"value": 19145.0114942529, "name": "成华区"},
+        {"value": 16576.33333333333, "name": "崇州市"},
+        {"value": 12598.1666666667, "name": "大邑县"},
+        {"value": 12980.7777777778, "name": "都江堰市"},
+        {"value": 6540.75, "name": "简阳市"},
+        {"value": 17749.1744966443, "name": "金牛区"},
+        {"value": 9696.21428571429, "name": "金堂县"},
+        {"value": 23454.0060606061, "name": "锦江区"},
+        {"value": 11906.6816143498, "name": "龙泉驿区"},
+        {"value": 13342.4444444445, "name": "彭州市"},
+        {"value": 12803.4456066946, "name": "郫都区"},
+        {"value": 17273, "name": "蒲江县"},
+        {"value": 5647.72413793103, "name": "青白江区"},
+        {"value": 21699.2545454546, "name": "青羊区"},
+        {"value": 18529.9083333333, "name": "双流区"},
+        {"value": 20071.2, "name": "邛崃市"},
+        {"value": 11331.121875, "name": "温江区"},
+        {"value": 28261.4115384615, "name": "武侯区"},
+        {"value": 10827.6707692308, "name": "新都区"},
+        {"value": 7985, "name": "新津区"}
+    ]
+#插入data.xlxs的wordCloudData（sheet）
+df_wordcloud = pd.DataFrame(fixed_word_cloud_data())
+excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
+with pd.ExcelWriter(
+    excel_path,
+    engine="openpyxl",
+    mode="a",
+    if_sheet_exists="replace"
+) as writer:
+    df_wordcloud.to_excel(writer, sheet_name="wordCloudData", index=False)
+
+
+def fixed_abnormal_data():
+    # 参考 data 备用别改.json 的 abnormalData
+    return [
+        {"id": 1, "name": "面积", "value": 0.592478},
+        {"id": 2, "name": "区县单价均值", "value": 0.197354},
+        {"id": 3, "name": "纬度", "value": 0.037342},
+        {"id": 4, "name": "经度", "value": 0.033434},
+        {"id": 5, "name": "房龄", "value": 0.020455},
+        {"id": 6, "name": "户型", "value": 0.019142},
+        {"id": 7, "name": "地区_新希望D10天府", "value": 0.015563},
+        {"id": 8, "name": "关注人数", "value": 0.012618},
+        {"id": 9, "name": "房子类型＿塔楼", "value": 0.009349},
+        {"id": 10, "name": "区县_武侯区", "value": 0.008088},
+        {"id": 11, "name": "装修_精装", "value": 0.003175},
+        {"id": 12, "name": "装修＿毛坯", "value": 0.003012},
+        {"id": 13, "name": "地区_锦江生态带", "value": 0.002778},
+        {"id": 14, "name": "朝向_南", "value": 0.002514},
+        {"id": 15, "name": "发布时间_一年前", "value": 0.002434}
+    ]
+#插入data.xlxs的abnormalData（sheet）
+df_abnormal = pd.DataFrame(fixed_abnormal_data())
+excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
+with pd.ExcelWriter(
+    excel_path,
+    engine="openpyxl",
+    mode="a",
+    if_sheet_exists="replace"
+) as writer:
+    df_abnormal.to_excel(writer, sheet_name="abnormalData", index=False)
 
 if __name__ == "__main__":
     print("开始循环，每隔7秒更新一次JSON文件...")
@@ -202,5 +268,10 @@ if __name__ == "__main__":
         count_house_age_stages(current_data)
         count_size(current_data)
         count_map_top(current_data, update_count)  # 新增：写入 MapTop
+        # 固定 wordCloudData
+        json_file_path = os.path.join(os.path.dirname(__file__), "data.json")
+        if os.path.exists(json_file_path):
+            insert_word_cloud_data_to_json(json_file_path)
+            insert_abnormal_data_to_json(json_file_path)
         print(f"{time.ctime()} 已更新JSON文件 (第 {update_count} 次)")
         time.sleep(DELAY)

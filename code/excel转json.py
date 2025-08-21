@@ -51,12 +51,12 @@ def excel_to_json(excel_file_path, json_file_path):
                     "value": int(row["value"])
                 })
                 
-        elif sheet_name == "Abnormals":
+        elif sheet_name == "abnormalData":
             for _, row in df.iterrows():
                 result["abnormalData"]["abnormals"].append({
                     "id": int(row["id"]),
                     "name": row["name"],
-                    "value": int(row["value"])
+                    "value": float(row["value"])
                 })
                 
         elif sheet_name == "Relations":
@@ -75,10 +75,10 @@ def excel_to_json(excel_file_path, json_file_path):
                     
                 result["relationData"]["relations"].append(relation)
                 
-        elif sheet_name == "WordCloud":
+        elif sheet_name == "wordCloudData":
             for _, row in df.iterrows():
                 result["wordCloudData"]["datas"].append({
-                    "value": int(row["value"]),
+                    "value": float(row["value"]),
                     "name": row["name"]
                 })
                 
@@ -107,6 +107,7 @@ def excel_to_json(excel_file_path, json_file_path):
                     "value": [
                         float(row["Longitude"]),
                         float(row["Latitude"]),
+                        float(row["Value"])
                     ]
                 })
                 
