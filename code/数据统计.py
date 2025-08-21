@@ -10,7 +10,7 @@ plt.rcParams['font.sans-serif'] = ['SimHei']  # 黑体
 plt.rcParams['axes.unicode_minus'] = False 
 
 # 加载数据
-df = pd.read_excel('result_unique_rows.xlsx')
+df = pd.read_excel('result_少数据.xlsx')
 print(df.head())
 print("\n数据概览:")
 print(df.describe())
