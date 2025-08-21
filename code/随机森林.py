@@ -27,14 +27,14 @@ def train_random_forest(df, save_model=False):
     orientations = ['东', '南', '西', '北', '东北', '东南', '西北', '西南']
     features = [
         "地区", "户型", "面积", "装修","区县","经度", "纬度",
-        "房龄", "房子类型", "关注人数", "楼层","发布时间"
+        "房龄", "房子类型", "关注人数", "楼层","发布时间","区县单价均值"
     ] + [f"朝向_{ori}" for ori in orientations]
     
     target = "总价"
 
     # 处理分类特征
     categorical_features = ["地区", "装修", "房子类型", "楼层","发布时间","区县"]
-    numeric_features = ["户型", "面积", "房龄", "关注人数","经度", "纬度"]
+    numeric_features = ["户型", "面积", "房龄", "关注人数","经度", "纬度","区县单价均值"]
     bool_features = [f"朝向_{ori}" for ori in orientations]
 
     # 创建预处理管道
@@ -129,7 +129,7 @@ def predict_new_data(model, new_data):
     orientations = ['东', '南', '西', '北', '东北', '东南', '西北', '西南']
     required_features = [
         "地区", "户型", "面积", "装修", "区县","经度", "纬度",
-        "房龄", "房子类型", "关注人数", "楼层","发布时间"
+        "房龄", "房子类型", "关注人数", "楼层","发布时间","区县单价均值"
     ] + [f"朝向_{ori}" for ori in orientations]
     
     for feature in required_features:
@@ -149,7 +149,7 @@ def main():
     """主函数"""
     # 加载并预处理数据
     print("正在加载和预处理数据...")
-    df = load_and_preprocess_data('coordinates_result_with_avg_price.xlsx')
+    df = load_and_preprocess_data('code/coordinates_result_with_avg_price.xlsx')
     print(f"数据加载完成，共 {len(df)} 条记录")
     
     #分离经纬度
