@@ -30,8 +30,16 @@
         <!-- 户型输入：左右布局 -->
         <div class="filter-item-house w-full flex gap-2 items-center">
           <span>户型：</span>
-          <el-input v-model.number="filters.rooms" placeholder="几室" style="width: 40%;"></el-input>
-          <el-input v-model.number="filters.halls" placeholder="几厅" style="width: 40%;"></el-input>
+          <el-input
+            v-model.number="filters.rooms"
+            placeholder="几室"
+            style="width: 40%;"
+          ></el-input>
+          <el-input
+            v-model.number="filters.halls"
+            placeholder="几厅"
+            style="width: 40%;"
+          ></el-input>
         </div>
 
         <el-button type="primary" @click="submitForm" class="mt-2 w-full">查询</el-button>
@@ -53,7 +61,7 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import axios from "axios";
+// import axios from "axios";
 
 const formRef = ref(null);
 
@@ -67,12 +75,12 @@ const filters = ref({
 
 const rules = {
   rooms: [
-    { required: true, message: '请输入几室', trigger: 'blur' },
-    { pattern: /^[1-9]\d*$/, message: '必须为正整数', trigger: 'blur' }
+    { required: true, message: '请输入几室', trigger: 'change' },
+    { type: 'number', min: 1, message: '必须为正整数', trigger: 'change' }
   ],
   halls: [
-    { required: true, message: '请输入几厅', trigger: 'blur' },
-    { pattern: /^[1-9]\d*$/, message: '必须为正整数', trigger: 'blur' }
+    { required: true, message: '请输入几厅', trigger: 'change' },
+    { type: 'number', min: 1, message: '必须为正整数', trigger: 'change' }
   ]
 }
 
@@ -136,7 +144,7 @@ fetchAnalysisData();
   flex: 2;
 }
 
-.filter-item {
+.filter-item{
   margin-bottom: 16px;
   display: flex;
   flex-direction: column;

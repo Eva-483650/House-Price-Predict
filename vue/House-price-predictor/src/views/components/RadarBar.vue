@@ -100,9 +100,8 @@ const renderChart = () => {
 		radiusAxis: {
 			// 最小值
 			min: 0,
-			max: 300,
 			// 间隔
-			interval: 250,
+			interval: 300,
 			// 不显示分割线
 			splitLine: {
 				show: true
