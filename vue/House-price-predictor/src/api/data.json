@@ -29,7 +29,7 @@
       {
         "id": 6,
         "name": "龙泉驿区",
-        "value": 199
+        "value": 0
       },
       {
         "id": 7,
@@ -39,22 +39,22 @@
       {
         "id": 8,
         "name": "新都区",
-        "value": 110
+        "value": 0
       },
       {
         "id": 9,
         "name": "温江区",
-        "value": 17
+        "value": 273
       },
       {
         "id": 10,
         "name": "双流区",
-        "value": 12
+        "value": 11
       },
       {
         "id": 11,
         "name": "郫都区",
-        "value": 327
+        "value": 0
       },
       {
         "id": 12,
@@ -64,7 +64,7 @@
       {
         "id": 13,
         "name": "都江堰市",
-        "value": 7
+        "value": 0
       },
       {
         "id": 14,
@@ -94,7 +94,7 @@
       {
         "id": 19,
         "name": "大邑县",
-        "value": 0
+        "value": 5
       },
       {
         "id": 20,
@@ -107,33 +107,33 @@
     "servers": [
       {
         "id": 1,
-        "name": "房龄 1~8年",
-        "value": 441
+        "name": "房龄 1~5年",
+        "value": 88
       },
       {
         "id": 2,
-        "name": "房龄 8~16年",
-        "value": 155
+        "name": "房龄 5~9年",
+        "value": 148
       },
       {
         "id": 3,
-        "name": "房龄 16~24年",
-        "value": 52
+        "name": "房龄 9~13年",
+        "value": 41
       },
       {
         "id": 4,
-        "name": "房龄 24~31年",
-        "value": 18
+        "name": "房龄 13~17年",
+        "value": 10
       },
       {
         "id": 5,
-        "name": "房龄 31~39年",
-        "value": 4
+        "name": "房龄 17~21年",
+        "value": 1
       },
       {
         "id": 6,
-        "name": "房龄 39~47年",
-        "value": 2
+        "name": "房龄 21~25年",
+        "value": 1
       }
     ]
   },
@@ -142,37 +142,37 @@
       {
         "id": 1,
         "name": "户型一",
-        "value": 19
+        "value": 0
       },
       {
         "id": 2,
         "name": "户型二",
-        "value": 48
+        "value": 2
       },
       {
         "id": 3,
         "name": "户型三",
-        "value": 129
+        "value": 38
       },
       {
         "id": 4,
         "name": "户型四",
-        "value": 145
+        "value": 99
       },
       {
         "id": 5,
         "name": "户型五",
-        "value": 227
+        "value": 120
       },
       {
         "id": 6,
         "name": "户型六",
-        "value": 92
+        "value": 26
       },
       {
         "id": 7,
         "name": "户型七",
-        "value": 11
+        "value": 3
       },
       {
         "id": 8,
