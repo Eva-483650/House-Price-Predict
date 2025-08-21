@@ -28,7 +28,6 @@
         </div>
 
         <!-- 户型输入：左右布局 -->
-<<<<<<< HEAD
  <!-- 户型输入：左右布局 -->
         <el-form-item label="户型" required>
           <div class="flex gap-2 w-full">
@@ -55,21 +54,6 @@
             </el-form-item>
           </div>
         </el-form-item>
-=======
-        <div class="filter-item-house w-full flex gap-2 items-center">
-          <span>户型：</span>
-          <el-input
-            v-model.number="filters.rooms"
-            placeholder="几室"
-            style="width: 40%;"
-          ></el-input>
-          <el-input
-            v-model.number="filters.halls"
-            placeholder="几厅"
-            style="width: 40%;"
-          ></el-input>
-        </div>
->>>>>>> fed74577a1a5f42c6541ff436be506c98ca0ff4a
 
         <el-button type="primary" @click="submitForm" class="mt-2 w-full">查询</el-button>
       </el-form>
