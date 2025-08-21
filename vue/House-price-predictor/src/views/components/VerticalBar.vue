@@ -50,9 +50,9 @@ const renderChart = () => {
 		// echarts 网格绘制的位置，对应 上、右、下、左
 		grid: {
 			top: 16,
-			right: 0,
+			right: 10,
 			bottom: 26,
-			left: -26,
+			left: 0,
 			// 计算边距时，包含标签
 			containLabel: true
 		},
@@ -83,7 +83,7 @@ const renderChart = () => {
 					// 设置标签文本颜色
 					color: '#fff'
 				},
-				formatter: '{c}%'
+				formatter: '{c}'
 			}
 		}
 	}
