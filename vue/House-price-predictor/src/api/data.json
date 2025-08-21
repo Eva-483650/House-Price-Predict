@@ -4,133 +4,97 @@
       {
         "id": 1,
         "name": "锦江区",
-        "value": 137
+        "value": 0
       },
       {
         "id": 2,
         "name": "青羊区",
-<<<<<<< HEAD
         "value": 0
-=======
-        "value": 93
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
       },
       {
         "id": 3,
         "name": "金牛区",
-        "value": 11
+        "value": 0
       },
       {
         "id": 4,
         "name": "武侯区",
-<<<<<<< HEAD
         "value": 0
-=======
-        "value": 34
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
       },
       {
         "id": 5,
         "name": "成华区",
-<<<<<<< HEAD
         "value": 0
-=======
-        "value": 11
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
       },
       {
         "id": 6,
         "name": "龙泉驿区",
-        "value": 24
+        "value": 199
       },
       {
         "id": 7,
         "name": "青白江区",
-        "value": 29
+        "value": 0
       },
       {
         "id": 8,
         "name": "新都区",
-<<<<<<< HEAD
-        "value": 0
-=======
-        "value": 211
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 14
       },
       {
         "id": 9,
         "name": "温江区",
-<<<<<<< HEAD
-        "value": 19
-=======
-        "value": 24
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 0
       },
       {
         "id": 10,
         "name": "双流区",
-<<<<<<< HEAD
-        "value": 1
-=======
-        "value": 41
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 11
       },
       {
         "id": 11,
         "name": "郫都区",
-<<<<<<< HEAD
-        "value": 262
-=======
-        "value": 26
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 65
       },
       {
         "id": 12,
         "name": "新津区",
-        "value": 3
+        "value": 0
       },
       {
         "id": 13,
         "name": "都江堰市",
-<<<<<<< HEAD
-        "value": 7
-=======
-        "value": 2
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 0
       },
       {
         "id": 14,
         "name": "彭州市",
-        "value": 6
+        "value": 0
       },
       {
         "id": 15,
         "name": "邛崃市",
-<<<<<<< HEAD
         "value": 0
-=======
-        "value": 4
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
       },
       {
         "id": 16,
         "name": "崇州市",
-        "value": 3
+        "value": 0
       },
       {
         "id": 17,
         "name": "简阳市",
-        "value": 4
+        "value": 0
       },
       {
         "id": 18,
         "name": "金堂县",
-        "value": 8
+        "value": 0
       },
       {
         "id": 19,
         "name": "大邑县",
-        "value": 1
+        "value": 0
       },
       {
         "id": 20,
@@ -143,33 +107,33 @@
     "servers": [
       {
         "id": 1,
-        "name": "房龄 1~8年",
-        "value": 441
+        "name": "房龄 0~3年",
+        "value": 54
       },
       {
         "id": 2,
-        "name": "房龄 8~16年",
-        "value": 155
+        "name": "房龄 3~6年",
+        "value": 149
       },
       {
         "id": 3,
-        "name": "房龄 16~24年",
-        "value": 52
+        "name": "房龄 6~10年",
+        "value": 58
       },
       {
         "id": 4,
-        "name": "房龄 24~31年",
-        "value": 18
+        "name": "房龄 10~13年",
+        "value": 13
       },
       {
         "id": 5,
-        "name": "房龄 31~39年",
-        "value": 4
+        "name": "房龄 13~16年",
+        "value": 5
       },
       {
         "id": 6,
-        "name": "房龄 39~47年",
-        "value": 2
+        "name": "房龄 16~20年",
+        "value": 10
       }
     ]
   },
@@ -178,57 +142,37 @@
       {
         "id": 1,
         "name": "户型一",
-        "value": 19
+        "value": 0
       },
       {
         "id": 2,
         "name": "户型二",
-<<<<<<< HEAD
-        "value": 3
-=======
-        "value": 48
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 2
       },
       {
         "id": 3,
         "name": "户型三",
-        "value": 129
+        "value": 38
       },
       {
         "id": 4,
         "name": "户型四",
-<<<<<<< HEAD
-        "value": 75
-=======
-        "value": 145
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 99
       },
       {
         "id": 5,
         "name": "户型五",
-<<<<<<< HEAD
-        "value": 111
-=======
-        "value": 227
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 120
       },
       {
         "id": 6,
         "name": "户型六",
-<<<<<<< HEAD
-        "value": 49
-=======
-        "value": 92
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 26
       },
       {
         "id": 7,
         "name": "户型七",
-<<<<<<< HEAD
-        "value": 2
-=======
-        "value": 11
->>>>>>> dd98c868aac572229e282788638e01aa2fc54fea
+        "value": 3
       },
       {
         "id": 8,

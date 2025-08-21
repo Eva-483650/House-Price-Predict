@@ -109,11 +109,67 @@ def count_houses(current_data):
     else:
         print("excel转json.py 文件不存在")
 
+def count_house_age_stages():
+        # 统计当前批次数据中各房龄阶段的数量，并覆盖到data.xlsx的Servers工作表
+        current_data = send_excl()  
+        min_age = current_data['房龄'].min()
+        max_age = current_data['房龄'].max()
+        step = (max_age - min_age) / 6
+        age_stages = {}
+        temp = {}
+        for i in range(6):
+            start = int(min_age + i * step)
+            end = int(min_age + (i + 1) * step)
+            stage_name = f'房龄 {start}~{end}年'
+            age_stages[stage_name] = 0
+            temp[i] = (start, end, stage_name)  
+        for _, row in current_data.iterrows():
+            age = row.get("房龄")
+            for i in range(6):
+                start, end, stage_name = temp[i]
+                if start <= age <= end:
+                    age_stages[stage_name] += 1
+                    break
+            else:
+                # 处理可能的边界情况
+                age_stages[temp[5][2]] += 1  # 归到最后一个阶段
+
+        # 打印统计结果
+        print(f"\n{time.ctime()} - 当前批次数据房龄阶段统计：")
+        for stage, num in age_stages.items():
+            print(f"{stage}：{num}套")
+
+        # 将统计结果写入data.xlsx的Servers工作表
+        servers_list = []
+        for idx, (stage, value) in enumerate(age_stages.items(), start=1):
+            servers_list.append({
+                "id": idx,
+                "name": stage,
+                "value": value
+            })
+
+        df_servers = pd.DataFrame(servers_list)
+
+        # 写入Excel，仅覆盖Servers工作表，保留其他表
+        excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
+        with pd.ExcelWriter(
+                excel_path,
+                engine="openpyxl",
+                mode="a",  # 追加模式（配合if_sheet_exists实现替换）
+                if_sheet_exists="replace"  # 若工作表存在则替换
+        ) as writer:
+            df_servers.to_excel(writer, sheet_name="Servers", index=False)  # 不写入索引
+        if os.path.exists(excel_to_json_path):
+            os.system(f'python "{excel_to_json_path}"')
+        else:
+            print("excel转json.py 文件不存在")
+
 if __name__ == "__main__":
     print("开始循环，每隔7秒更新一次JSON文件...")
     while True:
         current_data = send_excl()
         count_houses(current_data)
+        count_house_age_stages() 
         count_size(current_data)
         print(f"{time.ctime()} 已更新JSON文件")
         time.sleep(DELAY)
