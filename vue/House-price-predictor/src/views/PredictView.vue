@@ -64,11 +64,16 @@
     />
   </el-select>
 </el-form-item>
-
-
       <el-form-item label="建成年份" prop="yearBuilt">
         <el-input-number v-model="form.yearBuilt" :min="1900" :max="2025" :step="1" placeholder="可选" />
       </el-form-item>
+<el-form-item label="装修" prop="decorate">
+  <el-select v-model="form.decorate" clearable>
+    <el-option label="精装" value="精装" />
+    <el-option label="简装" value="简装" />
+    <el-option label="其他" value="其他" />
+  </el-select>
+</el-form-item>
 
       <el-button type="primary" @click="submitPrediction" :loading="loading" style="width: 60%;margin-left: 170px;">开始预测</el-button>
     </el-form>
@@ -119,7 +124,8 @@ import { ref } from 'vue'
 import RadiueBar from './components/RadiueBar.vue'
 // import axios from 'axios'
 // import { getVisualization } from '@/api/visualization'
-import testData from '../api/data.json'
+import testData from '../api/data 备用别改.json'
+import { postPredict } from '@/api/predict'
 
 const formRef = ref(null)
 
@@ -217,6 +223,47 @@ loadData()
 //     }
 //   })
 // }
+
+const submitPrediction = async () => {
+  formRef.value.validate(async (valid) => {
+    if (!valid) return
+    loading.value = true
+    try {
+      // 1) 把前端字段映射成后台需要的 JSON
+      const payload = {
+        region: form.value.region,            // “地区/区县”
+        area: Number(form.value.area),        // 面积
+        rooms: Number(form.value.rooms),
+        halls: Number(form.value.halls),
+        floor: form.value.floor || '中层',     // 低层/中层/高层
+        orientation: form.value.orientation || [], // 多选，如 ['南','东南']
+        yearBuilt: form.value.yearBuilt ? Number(form.value.yearBuilt) : null,
+
+        // 可选字段：你现在表单没有的，这里给默认/占位（后端会再容错）
+        decorate: '其他',
+        houseType: '普通住宅',
+        followers: 0,
+        pubTime: '一年以前发布',
+        lng: null,
+        lat: null,
+        avgUnitPriceByDistrict: null
+      }
+
+      const { data } = await postPredict(payload)
+
+      // 2) 展示结果（兼容空）
+      prediction.value = data || { priceRange: [0,0], factors: [] }
+      showResult.value = true
+    } catch (e) {
+      console.error(e)
+      prediction.value = { priceRange: [0,0], factors: [] }
+      showResult.value = true
+    } finally {
+      loading.value = false
+    }
+  })
+}
+
 </script>
 
 <style scoped>
