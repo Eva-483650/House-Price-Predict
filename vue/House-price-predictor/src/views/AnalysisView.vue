@@ -1,200 +1,185 @@
 <template>
   <div class="analysis-container text-white p-4">
     <!-- 筛选面板 -->
-    <div class="filter-panel bg-[rgba(30,41,59,0.6)] p-4 rounded-xl">
-      <el-form :model="filters" :rules="rules" ref="formRef" label-width="80px" class="w-full">
-        <h2>筛选条件</h2>
-        <br>
-        <!-- 区域 -->
-        <div class="filter-item w-full">
-          <span class="mb-1">区域：</span>
-          <el-select v-model="filters.region" placeholder="请选择区域" clearable class="w-full" popper-class="dark-dropdown">
-            <el-option v-for="item in regionOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </div>
+    <div class="filter-panel bg-[rgba(30,41,59,0.6)] p-5 rounded-xl">
+      <h2 class="text-lg font-semibold pb-4">筛选面板</h2>
+      <el-form :model="filters" :rules="rules" ref="formRef" label-width="50px">
+       <el-form-item label="区域">
+  <el-select v-model="filters.region" placeholder="所有区" clearable class="w-full" popper-class="dark-dropdown">
+    <!-- ✅ 新增“所有区” -->
+    <el-option :value="''" label="所有区" />
+    <!-- 原有选项 -->
+    <el-option v-for="item in regionOptions" :key="item" :label="item" :value="item" />
+  </el-select>
+</el-form-item>
 
-        <!-- 面积区间 -->
-        <div class="filter-item w-full">
-          <span class="mb-1">面积区间：</span>
-          <el-slider v-model="filters.areaRange" range :min="20" :max="500" :step="10" />
-          <div>{{ filters.areaRange[0] }}㎡ - {{ filters.areaRange[1] }}㎡</div>
-        </div>
+        <el-form-item label="面积">
+          <el-slider v-model="filters.areaRange" range :min="minArea" :max="maxArea" :step="1" />
+          <div class="hint">{{ filters.areaRange[0] }}㎡ - {{ filters.areaRange[1] }}㎡</div>
+        </el-form-item>
 
-        <!-- 价格区间 -->
-        <div class="filter-item w-full">
-          <span class="mb-1">价格区间：</span>
-          <el-slider v-model="filters.priceRange" range :min="10" :max="1000" :step="10" />
-          <div>{{ filters.priceRange[0] }}万 - {{ filters.priceRange[1] }}万</div>
-        </div>
+        <el-form-item label="价格">
+          <el-slider v-model="filters.priceRange" range :min="minPrice" :max="maxPrice" :step="1" />
+          <div class="hint">{{ filters.priceRange[0] }}万 - {{ filters.priceRange[1] }}万</div>
+        </el-form-item>
 
-        <!-- 户型输入：左右布局 -->
- <!-- 户型输入：左右布局 -->
         <el-form-item label="户型" required>
           <div class="flex gap-2 w-full">
-            <!-- 几室 -->
             <el-form-item prop="rooms" class="flex-1 mb-0">
-              <el-input-number
-                v-model="filters.rooms"
-                :min="1"
-                :step="1"
-                placeholder="几室"
-                style="width: 100%;"
-              />
+              <el-input-number v-model="filters.rooms" :min="1" :step="1" placeholder="几室" style="width:100%" />
             </el-form-item>
-
-            <!-- 几厅 -->
             <el-form-item prop="halls" class="flex-1 mb-0">
-              <el-input-number
-                v-model="filters.halls"
-                :min="1"
-                :step="1"
-                placeholder="几厅"
-                style="width: 100%;"
-              />
+              <el-input-number v-model="filters.halls" :min="1" :step="1" placeholder="几厅" style="width:100%" />
             </el-form-item>
           </div>
         </el-form-item>
 
-        <el-button type="primary" @click="submitForm" class="mt-2 w-full">查询</el-button>
+        <el-button type="primary" @click="submitForm" class="w-full">查询</el-button>
       </el-form>
     </div>
 
     <!-- 数据展示 -->
     <div class="data-panel bg-[rgba(30,41,59,0.6)] p-4 rounded-xl flex-1 ml-6">
-      <h2 class="text-lg font-semibold mb-4">数据结果</h2>
-      <br>
-      <el-skeleton v-if="loading" rows="5" animated class="w-full" />
-      <div v-else class="w-full">
-        <pre v-if="analysisData">{{ analysisData }}</pre>
-        <div v-else class="text-gray-400">暂无数据</div>
-      </div>
+      <h2 class="text-lg font-semibold pb-4">数据结果</h2>
+      
+      <el-empty v-if="!paged.length" description="暂无数据" :image-size="80" class="empty-center"/>
+
+      <template v-else>
+        <el-table
+          :data="paged"
+          size="small"
+          border
+          stripe
+          height="572"
+          class="dark-table"
+          :header-cell-style="headerCellStyle"
+          :cell-style="cellStyle"
+        >
+          <el-table-column prop="address" label="地址" min-width="220" show-overflow-tooltip />
+          <el-table-column prop="district" label="区域" width="90" />
+          <el-table-column prop="area" label="面积㎡" width="100" />
+          <el-table-column prop="size" label="户型总数" width="100" />
+          <el-table-column prop="floor" label="楼层" width="70" />
+          <el-table-column prop="decoration" label="装修" width="90" />
+          <el-table-column prop="establishment_year" label="年份" width="80" />
+          <el-table-column prop="total_price" label="总价万" width="100" />
+          <el-table-column prop="unit_price" label="单价元/㎡" width="110" />
+        </el-table>
+        <br>
+        <div class="mt-3 flex justify-between items-center">
+          <div class="text-sm  text-[rgba(255,255,255,0.7)]">共 {{ total }} 套，当前第 {{ currentPage }} / {{ totalPages }} 页</div>
+          <el-pagination
+          small
+            background
+            layout="prev, pager, next, jumper, ->, sizes"
+            :total="total"
+            :current-page="currentPage"
+            :page-size="pageSize"
+            :page-sizes="[10, 14,17,20]"
+            @current-change="(p)=>currentPage=p"
+            @size-change="(s)=>{ pageSize=s; currentPage=1 }"
+            class="dark-pagination"
+          />
+        </div>
+      </template>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
-// import axios from "axios";
+import { ref, computed, watch } from 'vue'
+import houses from '../api/point.json' // ← 你的大数据直接 import
 
-const formRef = ref(null);
-
+const formRef = ref(null)
 const filters = ref({
-  region: "",
-  areaRange: [50, 200],
-  priceRange: [50, 500],
+  region: '',
+  areaRange: [20, 500],
+  priceRange: [10, 1000],
   rooms: null,
   halls: null
-});
-
+})
 const rules = {
-  rooms: [
-    { required: true, message: '请输入几室', trigger: 'change' },
-    { type: 'number', min: 1, message: '必须为正整数', trigger: 'change' }
-  ],
-  halls: [
-    { required: true, message: '请输入几厅', trigger: 'change' },
-    { type: 'number', min: 1, message: '必须为正整数', trigger: 'change' }
-  ]
+  rooms: [{ required: true, message: '请输入几室', trigger: 'change' }],
+  halls: [{ required: true, message: '请输入几厅', trigger: 'change' }]
 }
 
-const analysisData = ref(null);
-const loading = ref(false);
+const regionOptions = Array.from(new Set(houses.map(h => (h.district || '').trim()).filter(Boolean)))
 
-const regionOptions = [
-  { label: "全部", value: "" },
-  { label: "锦江区", value: "锦江区" },
-  { label: "青羊区", value: "青羊区" },
-  { label: "金牛区", value: "金牛区" },
-  { label: "武侯区", value: "武侯区" },
-  { label: "成华区", value: "成华区" },
-  { label: "龙泉驿区", value: "龙泉驿区" },
-  { label: "青白江区", value: "青白江区" },
-  { label: "新都区", value: "新都区" },
-  { label: "温江区", value: "温江区" },
-  { label: "双流区", value: "双流区" },
-  { label: "郫都区", value: "郫都区" },
-  { label: "新津区", value: "新津区" },
-  { label: "都江堰市", value: "都江堰市" },
-  { label: "彭州市", value: "彭州市" },
-  { label: "邛崃市", value: "邛崃市" },
-  { label: "崇州市", value: "崇州市" },
-  { label: "简阳市", value: "简阳市" },
-  { label: "金堂县", value: "金堂县" },
-  { label: "大邑县", value: "大邑县" },
-  { label: "蒲江县", value: "蒲江县" }
-]
+const minArea = Math.floor(Math.min(...houses.map(h => h.area)))
+const maxArea = Math.ceil(Math.max(...houses.map(h => h.area)))
+const minPrice = Math.floor(Math.min(...houses.map(h => h.total_price)))
+const maxPrice = Math.ceil(Math.max(...houses.map(h => h.total_price)))
 
+/* 过滤 + 排序 */
+const filtered = computed(() => {
+  const f = filters.value
+  return houses.filter(h => {
+    const okRegion = !f.region || h.district === f.region
+    const okArea = h.area >= f.areaRange[0] && h.area <= f.areaRange[1]
+    const okPrice = h.total_price >= f.priceRange[0] && h.total_price <= f.priceRange[1]
+    const okSize = f.rooms && f.halls ? h.size === (f.rooms + f.halls) : true
+    return okRegion && okArea && okPrice && okSize
+  }).sort((a, b) => b.total_price - a.total_price)
+})
 
-const fetchAnalysisData = async () => {
-  try {
-    loading.value = true;
-    const { data } = await axios.get("/api/analysis_data", {
-      params: filters.value
-    });
-    analysisData.value = data && Object.keys(data).length ? data : null;
-  } catch (err) {
-    ElMessage.error("获取数据失败");
-    analysisData.value = null;
-  } finally {
-    loading.value = false;
-  }
-};
+/* 分页 */
+const currentPage = ref(1)
+const pageSize = ref(17)
+const total = computed(() => filtered.value.length)
+const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pageSize.value)))
+const paged = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  return filtered.value.slice(start, start + pageSize.value)
+})
+watch(filtered, () => { currentPage.value = 1 }) // 条件变化时回到第1页
+
+/* 表格配色（深色背景适配） */
+const headerCellStyle = () => ({
+  background: 'rgba(15,23,42,0.6)',
+  color: 'rgba(255,255,255,0.9)',
+  borderColor: 'rgba(255,255,255,0.08)'
+})
 
 const submitForm = () => {
-  formRef.value.validate((valid) => {
-    if (valid) {
-      fetchAnalysisData();
-    }
-  });
-};
-
-// 监听其他筛选器变化自动请求数据
-// watch(
-//   [() => filters.value.region, () => filters.value.areaRange, () => filters.value.priceRange, () => filters.value.rooms, () => filters.value.halls],
-//   fetchAnalysisData,
-//   { deep: true }
-// );
-
-// 初始化获取一次
-// fetchAnalysisData();
+  formRef.value.validate()
+}
 </script>
 
 <style scoped>
-.analysis-container {
+.analysis-container { display: flex; height: 100%; }
+.filter-panel { flex: 1; max-width: 360px; }
+.data-panel { flex: 2; margin-left: 14px; }
+.empty-center {
   display: flex;
-  flex-direction: row;
-  height: 100%;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px; /* 可根据需要调整高度 */
+}
+/* 辅助文字 */
+.hint { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+/* 表格 hover 的深色适配 */
+.dark-table :deep(.el-table__body tr:hover>td) {
+  background-color: rgba(255,255,255,0.06) !important;
+}
+.dark-table :deep(.el-table__inner-wrapper::before) {
+  background-color: rgba(255,255,255,0.08);
 }
 
-.filter-panel {
-  flex: 1;
-  max-width: 400px;
-  padding: 20px;
+/* 分页器暗色背景 */
+.dark-pagination :deep(.btn-next),
+.dark-pagination :deep(.btn-prev),
+.dark-pagination :deep(.el-pager li),
+.dark-pagination :deep(.el-pagination__editor.el-input .el-input__inner) {
+  background: rgba(15,23,42,0.6);
+  color: rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.dark-pagination :deep(.el-pagination.is-background .el-pager li.is-active) {
+  background-color: rgba(56,189,248,0.9); /* cyan */
+  color: #0b1220;
+  border-color: transparent;
 }
 
-.data-panel {
-  flex: 2;
-  margin-left: 14px;
-}
 
-.filter-item{
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-
-}
-
-.filter-item-house {
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-
-}
-
-:deep(.dark-dropdown) {
-  background-color: rgba(30, 41, 59, 0.9);
-  color: #fff;
-}
 </style>
