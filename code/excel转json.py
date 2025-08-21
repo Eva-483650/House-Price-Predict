@@ -103,11 +103,10 @@ def excel_to_json(excel_file_path, json_file_path):
                     result["mapData"]["topData"][year] = []
                 
                 result["mapData"]["topData"][year].append({
-                    "name": row["City"],
+                    "name": row["Name"],
                     "value": [
                         float(row["Longitude"]),
                         float(row["Latitude"]),
-                        float(row["Value"])
                     ]
                 })
                 
