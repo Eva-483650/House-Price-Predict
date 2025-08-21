@@ -21,9 +21,9 @@ def ensure_data_xlsx_exists():
 ensure_data_xlsx_exists()
 
 try:
-    df = pd.read_excel(os.path.join(os.path.dirname(__file__), 'coordinates_result_cleaned.xlsx'))
+    df = pd.read_excel(os.path.join(os.path.dirname(__file__), 'coordinates_result_with_avg_price.xlsx'))
 except FileNotFoundError:
-    print("coordinates_result_cleaned.xlsx 文件不存在，请检查路径")
+    print("coordinates_result_with_avg_price.xlsx 文件不存在，请检查路径")
     df = pd.DataFrame(columns=["区县", "户型", "房龄"])
 
 excl_SIZE = len(df)
