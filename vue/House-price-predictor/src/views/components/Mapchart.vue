@@ -105,9 +105,9 @@ const renderChart = () => {
 				// 开启缩放
 				roam: true,
 				// 初始缩放
-				zoom: 0.8,
+				zoom: 10,
 				// 中心点
-				center: [113.83531246, 34.0267395887],
+				center: [104.0668, 30.5728],
 				// 默认状态的省份样式
 				itemStyle: {
 					normal: {
