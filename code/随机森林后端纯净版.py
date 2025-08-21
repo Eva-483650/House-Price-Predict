@@ -145,37 +145,6 @@ def predict_new_data(model, new_data):
     
     return result_df
 
-def main():
-    """主函数"""
-    # 加载并预处理数据
-    print("正在加载和预处理数据...")
-    df = load_and_preprocess_data('code/coordinates_result_with_avg_price.xlsx')
-    print(f"数据加载完成，共 {len(df)} 条记录")
-    
-    #分离经纬度
-    df[['经度', '纬度']] = df['经纬度'].str.split(',', expand=True)
-    print(df['经度'].head())
-
-    # 训练模型
-    print("\n开始训练随机森林模型...")
-    model, X_test, y_test, y_pred = train_random_forest(df, save_model=True)
-    
-    # 示例：预测新数据
-    print("\n示例预测：")
-    # 从测试集中取几条数据作为示例
-    sample_data = X_test.head(20).copy()
-    sample_data['实际价格'] = y_test.head(20).values
-    
-    predictions = predict_new_data(model, sample_data)
-    print(predictions[['地区', '户型', '面积', '实际价格', '预测价格(万元)']].to_string(index=False))
-    
-    # 保存预测结果
-    predictions.to_excel('prediction_results.xlsx', index=False)
-    print("\n预测结果已保存到 'prediction_results.xlsx'")
-
-if __name__ == "__main__":
-    main()
-
 # 在文件末尾添加以下代码
 
 def interactive_prediction(model):
