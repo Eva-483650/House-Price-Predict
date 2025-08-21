@@ -39,7 +39,7 @@ const renderChart = () => {
 			// 居中
 			center: ['50%', '50%'],
 			// 边境
-			radius: '80%',
+			radius: '70%',
 			// 开始的角度（可以避免绘制到边框之外）
 			startAngle: 120,
 			// 轴线配置
@@ -59,7 +59,7 @@ const renderChart = () => {
 			// 指示器文字
 			indicator: props.data.risks.map((item) => ({
 				name: item.name,
-				max: 100
+				max: 120
 			})),
 			// 不展示拆分区域
 			splitArea: {
@@ -100,8 +100,9 @@ const renderChart = () => {
 		radiusAxis: {
 			// 最小值
 			min: 0,
+			max: 300,
 			// 间隔
-			interval: 20,
+			interval: 250,
 			// 不显示分割线
 			splitLine: {
 				show: true

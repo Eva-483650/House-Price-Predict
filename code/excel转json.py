@@ -122,6 +122,6 @@ def excel_to_json(excel_file_path, json_file_path):
 # Usage example
 if __name__ == "__main__":
     excel_file_path = 'code/data.xlsx'  # Replace with your Excel file path
-    json_file_path = 'code/data.json'  # Output JSON file path
+    json_file_path = 'vue/House-price-predictor/src/api/data.json'  # Output JSON file path
     excel_to_json(excel_file_path, json_file_path)
     print(f"Excel data successfully converted to JSON file: {json_file_path}")

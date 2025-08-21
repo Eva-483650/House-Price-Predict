@@ -65,7 +65,7 @@ const renderChart = () => {
 		},
 		// echarts 网格绘制的位置，对应 上、右、下、左
 		grid: {
-			top: 0,
+			top: 5,
 			right: 0,
 			bottom: 0,
 			left: 0,
