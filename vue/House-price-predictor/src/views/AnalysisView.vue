@@ -149,14 +149,14 @@ const submitForm = () => {
 };
 
 // 监听其他筛选器变化自动请求数据
-watch(
-  [() => filters.value.region, () => filters.value.areaRange, () => filters.value.priceRange, () => filters.value.rooms, () => filters.value.halls],
-  fetchAnalysisData,
-  { deep: true }
-);
+// watch(
+//   [() => filters.value.region, () => filters.value.areaRange, () => filters.value.priceRange, () => filters.value.rooms, () => filters.value.halls],
+//   fetchAnalysisData,
+//   { deep: true }
+// );
 
 // 初始化获取一次
-fetchAnalysisData();
+// fetchAnalysisData();
 </script>
 
 <style scoped>

@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<div>【价格区间内房源数量】</div>
+		<div>【各区县房源数量】</div>
 		<div ref="target" class="w-full h-full"></div>
 	</div>
 </template>
