@@ -80,7 +80,7 @@
 
       <div class="flex-1">
         <RadiueBar v-if="data" class="radar-chart flex-1" :data="data.abnormalData" />
-        <!-- <div v-else class="text-center text-gray-400 mt-20">暂无数据</div> -->
+        <div v-else class="text-center text-gray-400 mt-20">暂无数据</div>
       </div>
     </div>
 
@@ -145,11 +145,30 @@ const rules = {
 }
 
 const regionOptions = [
-  { label: '天河区', value: '天河区' },
-  { label: '海珠区', value: '海珠区' },
-  { label: '越秀区', value: '越秀区' }
+  { label: "全部", value: "" },
+  { label: "锦江区", value: "锦江区" },
+  { label: "青羊区", value: "青羊区" },
+  { label: "金牛区", value: "金牛区" },
+  { label: "武侯区", value: "武侯区" },
+  { label: "成华区", value: "成华区" },
+  { label: "龙泉驿区", value: "龙泉驿区" },
+  { label: "青白江区", value: "青白江区" },
+  { label: "新都区", value: "新都区" },
+  { label: "温江区", value: "温江区" },
+  { label: "双流区", value: "双流区" },
+  { label: "郫都区", value: "郫都区" },
+  { label: "新津区", value: "新津区" },
+  { label: "都江堰市", value: "都江堰市" },
+  { label: "彭州市", value: "彭州市" },
+  { label: "邛崃市", value: "邛崃市" },
+  { label: "崇州市", value: "崇州市" },
+  { label: "简阳市", value: "简阳市" },
+  { label: "金堂县", value: "金堂县" },
+  { label: "大邑县", value: "大邑县" },
+  { label: "蒲江县", value: "蒲江县" }
 ]
-const orientationOptions = ['南', '北', '东', '西', '南北']
+
+const orientationOptions = ['南', '北', '东', '西', '东南','东北','西南','西北']
 const floorOptions = ['低层', '中层', '高层']
 
 const loading = ref(false)
@@ -214,7 +233,7 @@ loadData()
 .radar-chart {
   width: 100%;
   height: 100%;
-  margin-left: 50px;
+  margin-right: 20px;
 }
 .el-form-item { 
   display: flex; 
