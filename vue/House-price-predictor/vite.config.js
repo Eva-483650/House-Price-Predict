@@ -33,8 +33,17 @@ export default defineConfig({
     },
   },
    server: {
-  hmr: true
- }
+    hmr: true,
+    port: 5175,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api/, '')
+      }
+    }
+  }
+ 
   // css: {
   //   preprocessorOptions: {
   //     scss: {

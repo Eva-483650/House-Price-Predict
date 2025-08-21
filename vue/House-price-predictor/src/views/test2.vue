@@ -26,7 +26,6 @@ const handleLogout = () => {
 let map=null;
 
 
-
 onMounted(async () => {
   const BMapGL = await loadBMapGL("1HCjQtCG2rxE32RvMZkAB4hSW3bAfZGR");
  const mapvgl = await loadMapVGL(); // 加载 MapVGL
