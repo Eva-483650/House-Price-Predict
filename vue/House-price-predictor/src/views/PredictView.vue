@@ -119,7 +119,7 @@ import { ref } from 'vue'
 import RadiueBar from './components/RadiueBar.vue'
 // import axios from 'axios'
 // import { getVisualization } from '@/api/visualization'
-import testData from '../api/data.json'
+import testData from '../api/data 备用别改.json'
 
 const formRef = ref(null)
 
