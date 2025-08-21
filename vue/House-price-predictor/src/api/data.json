@@ -9,7 +9,7 @@
       {
         "id": 2,
         "name": "青羊区",
-        "value": 8
+        "value": 0
       },
       {
         "id": 3,
@@ -19,12 +19,12 @@
       {
         "id": 4,
         "name": "武侯区",
-        "value": 177
+        "value": 0
       },
       {
         "id": 5,
         "name": "成华区",
-        "value": 13
+        "value": 0
       },
       {
         "id": 6,
@@ -39,22 +39,22 @@
       {
         "id": 8,
         "name": "新都区",
-        "value": 1
+        "value": 0
       },
       {
         "id": 9,
         "name": "温江区",
-        "value": 3
+        "value": 19
       },
       {
         "id": 10,
         "name": "双流区",
-        "value": 82
+        "value": 1
       },
       {
         "id": 11,
         "name": "郫都区",
-        "value": 1
+        "value": 262
       },
       {
         "id": 12,
@@ -64,7 +64,7 @@
       {
         "id": 13,
         "name": "都江堰市",
-        "value": 0
+        "value": 7
       },
       {
         "id": 14,
@@ -74,7 +74,7 @@
       {
         "id": 15,
         "name": "邛崃市",
-        "value": 1
+        "value": 0
       },
       {
         "id": 16,
@@ -99,7 +99,7 @@
       {
         "id": 20,
         "name": "蒲江县",
-        "value": 2
+        "value": 0
       }
     ]
   },
@@ -147,7 +147,7 @@
       {
         "id": 2,
         "name": "户型二",
-        "value": 14
+        "value": 3
       },
       {
         "id": 3,
@@ -157,27 +157,27 @@
       {
         "id": 4,
         "name": "户型四",
-        "value": 62
+        "value": 75
       },
       {
         "id": 5,
         "name": "户型五",
-        "value": 97
+        "value": 111
       },
       {
         "id": 6,
         "name": "户型六",
-        "value": 59
+        "value": 49
       },
       {
         "id": 7,
         "name": "户型七",
-        "value": 6
+        "value": 2
       },
       {
         "id": 8,
         "name": "户型八",
-        "value": 2
+        "value": 1
       }
     ]
   },
