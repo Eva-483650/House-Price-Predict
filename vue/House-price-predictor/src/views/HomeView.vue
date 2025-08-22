@@ -10,9 +10,10 @@
   </div>
   <div class="w-1/2 mr-2 flex flex-col h-full">
     <TotalData class="flex-none bg-[rgba(30,41,59,0.4)] p-3" :data="data.totalData" />
-    <MapChart class="flex-1 bg-[rgba(30,41,59,0.4)] p-3 mt-2" :data="data.mapData" />
+    <!-- <MapChart class="flex-1 bg-[rgba(30,41,59,0.4)] p-3 mt-2" :data="data.mapData" /> -->
     <!-- <RadarBar class="flex-3 bg-[rgba(30,41,59,0.6)] p-3" :data="data.riskData" /> -->
-  
+      <MapChart :data="data.mapData" link-to="/analysis" class="h-[480px]" />
+
   </div>
   <div class="flex-1 bg-[rgba(30,41,59,0.4)] p-3 flex flex-col">
     <VerticalBar class="flex-1 pb-4" :data="data.serverData" />
@@ -38,6 +39,25 @@ import WordCloud from './components/WordCloud.vue'
 import { ref } from 'vue'	
 // import { getVisualization } from '@/api/visualization'
 import testData from '../api/data.json'
+const handleMapQuery = (payload) => {
+  // payload: { batch, name, lng, lat, value, raw }
+  // 假设 bar 的 name 就是区名，scatter 的 name 里包含“区名·楼盘名”
+  let region = undefined
+  if (payload.raw?.name) {
+    region = payload.raw.name
+  } else if (payload.name) {
+    const m = /(.+?)·/.exec(payload.name)
+    region = m ? m[1] : undefined
+  }
+
+  return {
+    batch: String(payload.batch),
+    region,          // 让 analysis.vue 根据 region 过滤
+    // 你还可以带上面积/价格范围，或其它你想预设的筛选
+    // areaMin: 60, areaMax: 120,
+    // priceMin: 100, priceMax: 300
+  }
+}
 
 const data = ref(null)
 // const loading = ref(true)  // 控制 loading 状态
