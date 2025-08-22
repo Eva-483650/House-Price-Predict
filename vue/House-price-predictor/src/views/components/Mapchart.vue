@@ -43,7 +43,7 @@ const router = useRouter()
 const target = ref(null)
 let mChart = null
 
-/* 根据数据自动生成批次字符串键，支持 "0"|"1"|"2"... */
+/* 根据数据自动生成批次字符串键 */
 const batchKeys = computed(() => {
   const ks = Object.keys(props.data?.categoryData || {})
   ks.sort((a, b) => Number(a) - Number(b))
@@ -53,7 +53,7 @@ const batchKeys = computed(() => {
 /* 当前批次（字符串） */
 const batchKey = ref('')
 
-/* 从路由初始化 batch（支持外部带参进入） */
+/* 从路由初始化 batch（带参） */
 function initBatchFromRoute() {
   const urlKey = route.query.batch != null ? String(route.query.batch) : null
   batchKey.value = (urlKey && batchKeys.value.includes(urlKey))
@@ -61,13 +61,13 @@ function initBatchFromRoute() {
     : (batchKeys.value[0] || '')
 }
 
-/* 路由变更时联动（比如其它页 push 到本页面） */
+/* 路由变更时联动 */
 watch(() => route.query.batch, () => {
   initBatchFromRoute()
   renderChart()
 })
 
-/* 批次变更：重绘 + 写回 URL，保证刷新/分享不丢状态 */
+/* 批次变更 */
 watch(batchKey, (val) => {
   renderChart()
   router.replace({ path: route.path, query: { ...route.query, batch: val } })
@@ -89,9 +89,6 @@ onBeforeUnmount(() => {
   }
 })
 
-/* 点击图表 => 跳转并带参
-   - 点击 bar：带 region
-   - 点击 effectScatter：可选带 lng/lat/hot（若你的数据有 topData） */
 function bindClick() {
   if (!mChart) return
   mChart.off('click')
@@ -99,14 +96,13 @@ function bindClick() {
     const query = { batch: batchKey.value }
 
     if (params.seriesType === 'bar') {
-      // 柱子：params.name 就是区名，比如“锦江区”
+      // 柱子：params.name 区名
       query.region = params.name
     } else if (params.seriesType === 'effectScatter') {
       const v = params.value || []
       query.lng = v[0]
       query.lat = v[1]
       query.hot = v[2]
-      // 如果想从点名中解析区名，也可以在这里做正则
       // const m = /(.+?)·/.exec(params.name); if (m) query.region = m[1]
     }
 

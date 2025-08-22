@@ -104,14 +104,14 @@
           暂无预测结果
         </template>
       </div>
-      <div v-if="prediction.factors && prediction.factors.length">
+      <!-- <div v-if="prediction.factors && prediction.factors.length">
         <h3 class="font-semibold mb-2">权重因素</h3>
         <ul class="list-disc ml-4">
           <li v-for="item in prediction.factors" :key="item.name">
             {{ item.name }}: {{ item.value }}%
           </li>
         </ul>
-      </div>
+      </div> -->
       <span slot="footer" class="dialog-footer">
         <el-button @click="showResult = false">关闭</el-button>
       </span>
