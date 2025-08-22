@@ -88,7 +88,7 @@ const loadData = () => {
 loadData()
 
 // setInterval(() => {
-// 	loadData()
-// }, 3000)
+//   loadData()
+//  }, 3000)
 
 </script>
