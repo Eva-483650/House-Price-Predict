@@ -110,9 +110,13 @@ def excel_to_json(excel_file_path, json_file_path):
                     ]
                 })
                 
-        elif sheet_name == "MapMeta":
-            result["mapData"]["voltageLevel"] = df["VoltageLevel"].astype(str).tolist()
-            result["mapData"]["colors"] = df["Colors"].tolist()
+        elif sheet_name == "voltageLevel":
+            # voltageLevel 一般是一列，直接转为列表
+            result["mapData"]["voltageLevel"] = df["voltageLevel"].astype(str).tolist()
+
+        elif sheet_name == "colors":
+            # colors 一般是一列，直接转为列表
+            result["mapData"]["colors"] = df["color"].tolist()
     
     # Write to JSON file
     with open(json_file_path, 'w', encoding='utf-8') as f:
