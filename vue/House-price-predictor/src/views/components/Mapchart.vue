@@ -5,23 +5,102 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import mapJson from '@/assets/MapData/china.json'
 
+/**
+ * props.data 期望结构：
+ * {
+ *   categoryData: {
+ *     "0": [{ name:"锦江区", value:56 }, ...],
+ *     "1": [...],
+ *     "2": [...]
+ *   },
+ *   topData?: {
+ *     "0": [{ Name, Longitude, Latitude, Value }, ...],
+ *     ...
+ *   }
+ * }
+ */
 const props = defineProps({
-	data: {
-		type: Object,
-		required: true
-	}
+  data: { type: Object, required: true },
+  linkTo: { type: String, default: '/analysis' } // 点击后跳转到的页面
 })
+
+const route = useRoute()
+const router = useRouter()
 
 const target = ref(null)
 let mChart = null
-onMounted(() => {
-	mChart = echarts.init(target.value)
-	renderChart()
+
+/* 根据数据自动生成批次字符串键 */
+const batchKeys = computed(() => {
+  const ks = Object.keys(props.data?.categoryData || {})
+  ks.sort((a, b) => Number(a) - Number(b))
+  return ks
 })
+
+/* 当前批次（字符串） */
+const batchKey = ref('')
+
+/* 从路由初始化 batch（带参） */
+function initBatchFromRoute() {
+  const urlKey = route.query.batch != null ? String(route.query.batch) : null
+  batchKey.value = (urlKey && batchKeys.value.includes(urlKey))
+    ? urlKey
+    : (batchKeys.value[0] || '')
+}
+
+/* 路由变更时联动 */
+watch(() => route.query.batch, () => {
+  initBatchFromRoute()
+  renderChart()
+})
+
+/* 批次变更 */
+watch(batchKey, (val) => {
+  renderChart()
+  router.replace({ path: route.path, query: { ...route.query, batch: val } })
+})
+
+onMounted(() => {
+  echarts.registerMap('china', mapJson)
+  mChart = echarts.init(target.value)
+  initBatchFromRoute()
+  renderChart()
+  bindClick()
+})
+
+onBeforeUnmount(() => {
+  if (mChart) {
+    mChart.off('click')
+    mChart.dispose()
+    mChart = null
+  }
+})
+
+function bindClick() {
+  if (!mChart) return
+  mChart.off('click')
+  mChart.on('click', (params) => {
+    const query = { batch: batchKey.value }
+
+    if (params.seriesType === 'bar') {
+      // 柱子：params.name 区名
+      query.region = params.name
+    } else if (params.seriesType === 'effectScatter') {
+      const v = params.value || []
+      query.lng = v[0]
+      query.lat = v[1]
+      query.hot = v[2]
+      // const m = /(.+?)·/.exec(params.name); if (m) query.region = m[1]
+    }
+
+    router.push({ path: props.linkTo, query })
+  })
+}
 
 const renderChart = () => {
 	// echarts 渲染
@@ -260,7 +339,7 @@ const renderChart = () => {
 					data: props.data.topData[item],
 					// 标记大小
 					symbolSize: function (val) {
-						return val[2] / 4
+						return val[2] / 3000
 					},
 					// 绘制完成后显示特效
 					showEffectOn: 'render',
@@ -273,7 +352,10 @@ const renderChart = () => {
 						normal: {
 							formatter: '{b}',
 							position: 'right',
-							show: true
+							show: true,
+							textStyle: {
+								fontSize: 18, // 你想要的字号
+							}
 						}
 					},
 					// 每一项的配置
