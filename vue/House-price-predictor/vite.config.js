@@ -33,15 +33,18 @@ export default defineConfig({
     },
   },
    server: {
-    port: 5175,
+    port: 5175,// 本地开发服务器端口号
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
+        target: 'http://localhost:8000',// 目标后端服务器地址
+        changeOrigin: true,// 修改请求头中的 origin 为目标地址
         rewrite: (p) => p.replace(/^\/api/, '')
       }
     }
   }
+//   启动本地开发服务器，端口为 5175。
+// 当前端请求 /api/xxx 时，会自动转发到 http://localhost:8000/xxx，解决跨域问题。
+// rewrite 用于去掉 /api 前缀，使后端能正确识别接口路径。
  
   // css: {
   //   preprocessorOptions: {
