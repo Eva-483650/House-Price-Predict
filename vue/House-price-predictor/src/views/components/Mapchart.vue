@@ -339,7 +339,7 @@ const renderChart = () => {
 					data: props.data.topData[item],
 					// 标记大小
 					symbolSize: function (val) {
-						return val[2] / 1000
+						return val[2] / 3000
 					},
 					// 绘制完成后显示特效
 					showEffectOn: 'render',
@@ -352,7 +352,10 @@ const renderChart = () => {
 						normal: {
 							formatter: '{b}',
 							position: 'right',
-							show: true
+							show: true,
+							textStyle: {
+								fontSize: 18, // 你想要的字号
+							}
 						}
 					},
 					// 每一项的配置
