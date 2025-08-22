@@ -176,7 +176,7 @@ def count_map_top_all_batches():
             # 取该区的第一个房源的经纬度
             row = batch_data[batch_data['区县'] == name].iloc[0]
             category_rows.append({
-                "Batch": batch,
+                "Batch": batch + 1,
                 "Name": name,
                 "Value": value,
                 "Longitude": row.get("经度", 0),
@@ -192,6 +192,40 @@ def count_map_top_all_batches():
         if_sheet_exists="replace"
     ) as writer:
         df_category.to_excel(writer, sheet_name="categoryData", index=False)
+
+def count_map_top_all_batches_v2():
+    """
+    一次性将所有批次数据全部录入 MapTop 工作表
+    """
+    if df.empty:
+        return
+    excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
+    part_size = excl_SIZE // PART_COUNT
+
+    map_top_rows = []
+    for batch in range(PART_COUNT):
+        start = batch * part_size
+        end = start + part_size
+        batch_data = df.iloc[start:end]
+        id_value = batch + 1  # 批次编号从1到10
+
+        for _, row in batch_data.iterrows():
+            map_top_rows.append({
+                "Year": id_value,
+                "Name": row.get("区县", ""),
+                "Longitude": row.get("经度", 0),
+                "Latitude": row.get("纬度", 0),
+                "Value": row.get("区县单价均值", 0)
+            })
+    df_map = pd.DataFrame(map_top_rows)
+    with pd.ExcelWriter(
+        excel_path,
+        engine="openpyxl",
+        mode="a",
+        if_sheet_exists="replace"
+    ) as writer:
+        df_map.to_excel(writer, sheet_name="MapTop", index=False)
+
 
 def fixed_word_cloud_data():
     # 参考 data 备用别改.json 的 wordCloudData
@@ -259,11 +293,35 @@ with pd.ExcelWriter(
 ) as writer:
     df_abnormal.to_excel(writer, sheet_name="abnormalData", index=False)
 
+def add_voltageLevel_and_colors_to_excel():
+    voltage_levels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    colors = [
+        "#1DE9B6", "#F46E36", "#04B9FF", "#5DBD32", "#FFC809",
+        "#FB95D5", "#BDA29A", "#6E7074", "#546570", "#C4CCD3"
+    ]
+    excel_path = os.path.join(os.path.dirname(__file__), "data.xlsx")
+    # voltageLevel sheet
+    df_voltage = pd.DataFrame({"voltageLevel": voltage_levels})
+    # colors sheet
+    df_colors = pd.DataFrame({"color": colors})
+    with pd.ExcelWriter(
+        excel_path,
+        engine="openpyxl",
+        mode="a",
+        if_sheet_exists="replace"
+    ) as writer:
+        df_voltage.to_excel(writer, sheet_name="voltageLevel", index=False)
+        df_colors.to_excel(writer, sheet_name="colors", index=False)
+
+# 在主程序初始化时调用
+add_voltageLevel_and_colors_to_excel()
+
 if __name__ == "__main__":
     print("开始循环，每隔7秒更新一次Excel文件...")
     update_count = 0
     # 只需在循环外调用一次
     count_map_top_all_batches()
+    count_map_top_all_batches_v2()
     while True:
         update_count += 1
         current_data = send_excl()
