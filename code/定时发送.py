@@ -1,4 +1,4 @@
-# 每隔 7 秒发送 10% 的json数据，每次递增10%
+# 每隔 4 秒发送 10% 的json数据，每次递增10%
 import time
 import json
 import os
@@ -30,7 +30,7 @@ except FileNotFoundError:
 
 excl_SIZE = len(df)
 PART_COUNT = 10  # 每次10%
-DELAY = 7
+DELAY = 4
 
 def send_excl():
     if df.empty:
