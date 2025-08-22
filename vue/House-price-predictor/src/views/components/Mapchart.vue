@@ -1,15 +1,7 @@
 <template>
-  <div class="w-full h-full relative">
-    <!-- 批次选择（用字符串 key，与数据 "0" | "1" | "2" 对齐） -->
-    <div class="absolute left-3 top-3 z-10 text-sm text-white flex items-center gap-2">
-      <label>选择批次：</label>
-      <select v-model="batchKey" class="text-black px-1 py-0.5 rounded">
-        <option v-for="k in batchKeys" :key="k" :value="k">{{ '批次' + k }}</option>
-      </select>
-    </div>
-
-    <div ref="target" class="w-full h-full"></div>
-  </div>
+	<div>
+		<div ref="target" class="w-full h-full"></div>
+	</div>
 </template>
 
 <script setup>
@@ -110,83 +102,276 @@ function bindClick() {
   })
 }
 
-function renderChart() {
-  if (!mChart || !batchKey.value) return
+const renderChart = () => {
+	// echarts 渲染
+	echarts.registerMap('china', mapJson)
 
-  const categoryArr = props.data.categoryData?.[batchKey.value] || []
-  const topArr = props.data.topData?.[batchKey.value] || []
+	let options = {
+		// 时间线，提供了在多个 ECharts option 间进行切换
+		timeline: {
+			// 数据
+			data: props.data.voltageLevel,
+			// 类目轴
+			axisType: 'category',
+			// 自动切换
+			autoPlay: true,
+			// 间隔时间
+			playInterval: 3000,
+			// 位置
+			left: '10%',
+			right: '10%',
+			bottom: '0%',
+			width: '80%',
+			// 轴的文本标签
+			label: {
+				// 默认状态
+				normal: {
+					textStyle: {
+						color: '#ddd'
+					}
+				},
+				// 高亮状态
+				emphasis: {
+					textStyle: {
+						color: '#fff'
+					}
+				}
+			},
+			// 文字大小
+			symbolSize: 10,
+			// 线的样式
+			lineStyle: {
+				color: '#555'
+			},
+			// 选中点的样式
+			checkpointStyle: {
+				borderColor: '#888',
+				borderWidth: 2
+			},
+			// 控件样式
+			controlStyle: {
+				// 上一步按钮
+				showNextBtn: true,
+				// 下一步按钮
+				showPrevBtn: true,
+				// 默认样式
+				normal: {
+					color: '#666',
+					borderColor: '#666'
+				},
+				// 高亮样式
+				emphasis: {
+					color: '#aaa',
+					borderColor: '#aaa'
+				}
+			}
+		},
+		// 柱形图右侧展示
+		baseOption: {
+			grid: {
+				right: '2%',
+				top: '15%',
+				bottom: '10%',
+				width: '20%'
+			},
 
-  const option = {
-    backgroundColor: '#142037',
-    title: {
-      text: `成都市各区房源数分布（批次${batchKey.value}）`,
-      left: 'center',
-      top: 10,
-      textStyle: { color: '#ccc', fontSize: 24 }
-    },
-    grid: { left: 10, right: 10, top: 60, bottom: 10, containLabel: true },
-    geo: {
-      show: true,
-      map: 'china',
-      roam: true,
-      zoom: 10,
-      center: [104.0668, 30.5728],
-      itemStyle: {
-        borderColor: 'rgba(147, 235, 248, 1)',
-        borderWidth: 1,
-        areaColor: {
-          type: 'radial', x: 0.5, y: 0.5, r: 0.5,
-          colorStops: [
-            { offset: 0, color: 'rgba(147, 235, 248, 0)' },
-            { offset: 1, color: 'rgba(147, 235, 248, 0.2)' }
-          ]
-        }
-      },
-      emphasis: { areaColor: '#389BB7', borderWidth: 0 }
-    },
-    xAxis: {
-      type: 'value',
-      position: 'top',
-      splitLine: { show: false },
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: { color: '#aaa' }
-    },
-    yAxis: {
-      type: 'category',
-      axisLine: { show: true, lineStyle: { color: '#ddd' } },
-      axisTick: { show: false },
-      axisLabel: { interval: 0, color: '#ddd' },
-      data: categoryArr.map(i => i.name || '')
-    },
-    series: [
-      {
-        zlevel: 1.5,
-        type: 'bar',
-        itemStyle: { color: '#3398DB' },
-        data: categoryArr.map(i => ({ name: i.name, value: i.value }))
-      },
-      {
-        type: 'effectScatter',
-        coordinateSystem: 'geo',
-        data: (topArr || []).map(i => ({
-          name: i?.Name,
-          value: [i?.Longitude, i?.Latitude, i?.Value]
-        })),
-        symbolSize: v => Math.max(6, (v?.[2] || 0) / 4),
-        showEffectOn: 'render',
-        rippleEffect: { brushType: 'stroke' },
-        label: { formatter: '{b}', position: 'right', show: true },
-        itemStyle: { color: '#FF9933', shadowBlur: 5, shadowColor: '#FF9933' },
-        zlevel: 1
-      }
-    ]
-  }
+			// 中国地图
+			geo: {
+				// 展示
+				show: true,
+				// 中国地图
+				map: 'china',
+				// 开启缩放
+				roam: true,
+				// 初始缩放
+				zoom: 10,
+				// 中心点
+				center: [104.0668, 30.5728],
+				// 默认状态的省份样式
+				itemStyle: {
+					normal: {
+						// 边框色值
+						borderColor: 'rgba(147, 235, 248, 1)',
+						// 边框宽度
+						borderWidth: 1,
+						// 区域颜色
+						areaColor: {
+							// 经向色值
+							type: 'radial',
+							x: 0.5,
+							y: 0.5,
+							r: 0.5,
+							colorStops: [
+								// 0% 处的颜色
+								{
+									offset: 0,
+									color: 'rgba(147, 235, 248, 0)'
+								},
+								// 100% 处的颜色
+								{
+									offset: 1,
+									color: 'rgba(147, 235, 248, .2)'
+								}
+							],
+							// 缺省为 false
+							globalCoord: false
+						}
+					},
+					// 鼠标移入的色值
+					emphasis: {
+						areaColor: '#389BB7',
+						borderWidth: 0
+					}
+				}
+			}
+		},
+		// 绑定时间轴的多个图表
+		options: []
+	}
 
-  mChart.setOption(option, true)
+	// 为每一年度的图表添加数据
+	props.data.voltageLevel.forEach((item, index) => {
+		options.options.push({
+			// 背景色
+			backgroundColor: '#142037',
+			title: [
+				// 主标题，对应地图
+				{
+					text: '二手房房价数据统计',
+					left: '0%',
+					top: '0',
+					textStyle: {
+						color: '#ccc',
+						fontSize: 30
+					}
+				},
+				// 副标题，对应柱形图
+				{
+					id: 'statistic',
+					text: item + '房价数据统计情况',
+					right: '0%',
+					top: '4%',
+					textStyle: {
+						color: '#ccc',
+						fontSize: 20
+					}
+				}
+			],
+			// X 轴配置
+			xAxis: {
+				// 数据轴
+				type: 'value',
+				// 脱离 0 值比例
+				scale: true,
+				// 位置
+				position: 'top',
+				// 不显示分割线
+				splitLine: {
+					show: false
+				},
+				// 不显示轴线
+				axisLine: {
+					show: false
+				},
+				// 不显示刻度尺
+				axisTick: {
+					show: false
+				},
+				// 类别文字
+				axisLabel: {
+					margin: 2,
+					textStyle: {
+						color: '#aaa'
+					}
+				}
+			},
+			// Y 轴
+			yAxis: {
+				// 选项轴
+				type: 'category',
+				// 轴线
+				axisLine: {
+					show: true,
+					lineStyle: {
+						color: '#ddd'
+					}
+				},
+				// 轴刻度
+				axisTick: {
+					show: false,
+					lineStyle: {
+						color: '#ddd'
+					}
+				},
+				// 轴标签
+				axisLabel: {
+					interval: 0,
+					textStyle: {
+						color: '#ddd'
+					}
+				},
+				// 根据年份，获取对应数据
+				data: props.data.categoryData[item].map((item) => item.name)
+			},
+			// 核心配置
+			series: [
+				// 柱形图
+				{
+					zlevel: 1.5,
+					// 柱形图
+					type: 'bar',
+					// 每个柱子的色值
+					itemStyle: {
+						normal: {
+							color: props.data.colors[index]
+						}
+					},
+					// 根据年份，获取对应数据
+					data: props.data.categoryData[item].map((item) => item.value)
+				},
+				// 散点图
+				{
+					// 散点（气泡）图
+					type: 'effectScatter',
+					// 使用地理坐标系
+					coordinateSystem: 'geo',
+					// 数据
+					data: props.data.topData[item],
+					// 标记大小
+					symbolSize: function (val) {
+						return val[2] / 1000
+					},
+					// 绘制完成后显示特效
+					showEffectOn: 'render',
+					// 展示涟漪特效
+					rippleEffect: {
+						brushType: 'stroke'
+					},
+					// 文字
+					label: {
+						normal: {
+							formatter: '{b}',
+							position: 'right',
+							show: true
+						}
+					},
+					// 每一项的配置
+					itemStyle: {
+						normal: {
+							color: props.data.colors[index],
+							// 阴影配置
+							shadowBlur: 5,
+							shadowColor: props.data.colors[index]
+						}
+					},
+					zlevel: 1
+				}
+			]
+		})
+	})
+
+	mChart.setOption(options)
 }
 </script>
 
-<style scoped>
-/* 可按需追加样式 */
-</style>
+<style lang="scss" scoped></style>
