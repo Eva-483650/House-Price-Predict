@@ -354,7 +354,7 @@ const renderChart = () => {
 							position: 'right',
 							show: true,
 							textStyle: {
-								fontSize: 18, // 你想要的字号
+								fontSize: 10, // 你想要的字号
 							}
 						}
 					},
